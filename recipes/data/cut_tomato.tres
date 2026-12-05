@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_25j8d"]
+[ext_resource type="Resource" path="res://ingredient/data/tomato.tres" id="2_8rvy3"]
+[ext_resource type="Resource" path="res://ingredient/data/tomato_slice.tres" id="3_ajim0"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="4_j4vx4"]
+
+[resource]
+script = ExtResource("4_j4vx4")
+id = &"cut_tomato"
+display_name = "Slice tomato"
+inputs = Array[ExtResource("1_25j8d")]([ExtResource("2_8rvy3")])
+outputs = Array[ExtResource("1_25j8d")]([ExtResource("3_ajim0")])
+required_tool = &"knife"
+work_amount = 2.0

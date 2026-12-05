@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_ingredient_tomato.obj" id="1_352oe"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="2_wocb7"]
+
+[resource]
+script = ExtResource("2_wocb7")
+id = &"tomato"
+display_name = "Tomato"
+mesh = ExtResource("1_352oe")
+mesh_scale = 0.5
+mesh_offset = Vector3(0, 5e-07, 0)
+collision_size = Vector3(0.375, 0.35, 0.375)
+layer_height = 0.35

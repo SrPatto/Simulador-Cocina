@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_ingredient_onion.obj" id="1_o7ybe"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="2_eu05b"]
+
+[resource]
+script = ExtResource("2_eu05b")
+id = &"onion"
+display_name = "Onion"
+mesh = ExtResource("1_o7ybe")
+mesh_scale = 0.5
+mesh_offset = Vector3(0, 0.005667, 0)
+collision_size = Vector3(0.375, 0.431199, 0.375)
+layer_height = 0.431199

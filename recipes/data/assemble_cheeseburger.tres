@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_n0hkl"]
+[ext_resource type="Resource" path="res://ingredient/data/bun_bottom.tres" id="2_v55on"]
+[ext_resource type="Resource" path="res://ingredient/data/burger_patty.tres" id="3_sc3ce"]
+[ext_resource type="Resource" path="res://ingredient/data/cheese_slice.tres" id="4_b34ov"]
+[ext_resource type="Resource" path="res://ingredient/data/lettuce_slice.tres" id="5_q1g1c"]
+[ext_resource type="Resource" path="res://ingredient/data/tomato_slice.tres" id="6_y744k"]
+[ext_resource type="Resource" path="res://ingredient/data/bun_top.tres" id="7_bctu4"]
+[ext_resource type="Resource" path="res://ingredient/data/burger.tres" id="8_1kudy"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="9_hj8jm"]
+
+[resource]
+script = ExtResource("9_hj8jm")
+id = &"assemble_cheeseburger"
+display_name = "Cheeseburger"
+station_type = 3
+inputs = Array[ExtResource("1_n0hkl")]([ExtResource("2_v55on"), ExtResource("3_sc3ce"), ExtResource("4_b34ov"), ExtResource("5_q1g1c"), ExtResource("6_y744k"), ExtResource("7_bctu4")])
+outputs = Array[ExtResource("1_n0hkl")]([ExtResource("8_1kudy")])
+work_amount = 0.0

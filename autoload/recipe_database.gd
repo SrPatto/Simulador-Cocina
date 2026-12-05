@@ -8,6 +8,8 @@ var recipes: Array[Recipe] = []
 
 
 func _ready() -> void:
+	if not DirAccess.dir_exists_absolute(RECIPES_DIR):
+		return
 	for file_name in DirAccess.get_files_at(RECIPES_DIR):
 		# Exported projects list resources as "name.tres.remap".
 		var clean_name := file_name.trim_suffix(".remap")

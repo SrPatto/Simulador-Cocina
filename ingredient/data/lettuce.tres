@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_ingredient_lettuce.obj" id="1_nklbw"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="2_didw4"]
+
+[resource]
+script = ExtResource("2_didw4")
+id = &"lettuce"
+display_name = "Lettuce"
+mesh = ExtResource("1_nklbw")
+mesh_scale = 0.5
+mesh_offset = Vector3(0, 0.0050845, 0.02591452)
+collision_size = Vector3(0.55226, 0.41025802, 0.5667)
+layer_height = 0.41025802

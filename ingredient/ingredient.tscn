@@ -3,7 +3,15 @@
 [ext_resource type="Script" uid="uid://c8iw2l3o8edei" path="res://ingredient/ingredient.gd" id="1_ifhc5"]
 [ext_resource type="ArrayMesh" uid="uid://cw4ky5er4pjkn" path="res://assets/obj/food_ingredient_steak.obj" id="2_ym7d4"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_default"]
+size = Vector3(0.2, 0.2, 0.2)
+
 [node name="Ingredient" type="RigidBody3D" unique_id=1959074865]
+collision_layer = 4
+collision_mask = 5
+continuous_cd = true
+picked_up_layer = 65540
+release_mode = 0
 script = ExtResource("1_ifhc5")
 metadata/_custom_type_script = "uid://bfrlpbsqg5lqr"
 
@@ -11,3 +19,4 @@ metadata/_custom_type_script = "uid://bfrlpbsqg5lqr"
 mesh = ExtResource("2_ym7d4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2087203862]
+shape = SubResource("BoxShape3D_default")

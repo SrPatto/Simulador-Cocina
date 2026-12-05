@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_ingredient_steak_pieces.obj" id="1_7dcrq"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="2_xgq3a"]
+
+[resource]
+script = ExtResource("2_xgq3a")
+id = &"steak_pieces"
+display_name = "Steak pieces"
+mesh = ExtResource("1_7dcrq")
+mesh_scale = 0.5
+mesh_offset = Vector3(-0.008125752, 0.0102685, 0.0050134957)
+collision_size = Vector3(0.3235085, 0.2173805, 0.31140202)
+layer_height = 0.2173805

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_ktxqx"]
+[ext_resource type="Resource" path="res://ingredient/data/steak.tres" id="2_d7q80"]
+[ext_resource type="Resource" path="res://ingredient/data/steak_pieces.tres" id="3_qv50g"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="4_xero3"]
+
+[resource]
+script = ExtResource("4_xero3")
+id = &"cut_steak"
+display_name = "Cut steak"
+inputs = Array[ExtResource("1_ktxqx")]([ExtResource("2_d7q80")])
+outputs = Array[ExtResource("1_ktxqx")]([ExtResource("3_qv50g")])
+required_tool = &"knife"
+work_amount = 2.0

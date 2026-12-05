@@ -15,6 +15,8 @@ script = ExtResource("1_nh6wy")
 mesh = ExtResource("1_qo6lb")
 
 [node name="CookingArea" type="Area3D" parent="." unique_id=1902961935]
+collision_layer = 0
+collision_mask = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CookingArea" unique_id=1811415749]

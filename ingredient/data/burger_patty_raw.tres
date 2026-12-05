@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_ingredient_burger_uncooked.obj" id="1_iuu0j"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="2_ah2xu"]
+
+[resource]
+script = ExtResource("2_ah2xu")
+id = &"burger_patty_raw"
+display_name = "Raw patty"
+mesh = ExtResource("1_iuu0j")
+mesh_scale = 0.5
+collision_size = Vector3(0.35, 0.1, 0.35)
+layer_height = 0.1

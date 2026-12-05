@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_ingredient_bun_bottom.obj" id="1_s660v"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="2_q6ohi"]
+
+[resource]
+script = ExtResource("2_q6ohi")
+id = &"bun_bottom"
+display_name = "Bottom bun"
+mesh = ExtResource("1_s660v")
+mesh_scale = 0.5
+collision_size = Vector3(0.346878, 0.1, 0.346878)
+layer_height = 0.1

@@ -7,7 +7,11 @@ extends Resource
 @export var display_name: String = ""
 @export var icon: Texture2D
 @export var mesh: Mesh
-## Size of the box collider generated for the physical ingredient.
+## Uniform scale applied to the MESH only (physics bodies are never scaled).
+@export var mesh_scale: float = 1.0
+## Moves the mesh so the ingredient origin sits at the bottom center of the model.
+@export var mesh_offset: Vector3 = Vector3.ZERO
+## Size of the box collider generated for the physical ingredient (already scaled).
 @export var collision_size: Vector3 = Vector3(0.1, 0.1, 0.1)
-## Thickness used when this ingredient is stacked on the cutting board.
+## Height used when this ingredient is stacked on the cutting board (already scaled).
 @export var layer_height: float = 0.02

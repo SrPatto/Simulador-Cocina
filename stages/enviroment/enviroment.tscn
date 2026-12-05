@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://c1refkuka0byc"]
+
+[ext_resource type="PackedScene" uid="uid://dfpystitb03yx" path="res://assets/Stylized Forest Kit/Meshes_DEMO/Fern_1a.fbx" id="1_ruiic"]
+[ext_resource type="PackedScene" uid="uid://cm2s3ukfdrgkr" path="res://assets/Stylized Forest Kit/Meshes_DEMO/Birch_Tree_1.fbx" id="2_pl8xk"]
+[ext_resource type="PackedScene" uid="uid://bh6cvvcvsumbs" path="res://assets/Stylized Forest Kit/Meshes_DEMO/Forest_Grass_1.fbx" id="3_4mb2f"]
+[ext_resource type="PackedScene" uid="uid://c0am86qbm3qrs" path="res://assets/Stylized Forest Kit/Meshes_DEMO/Green_Patch_1.fbx" id="4_6og6e"]
+[ext_resource type="PackedScene" uid="uid://c55ivgs0cs5be" path="res://assets/Stylized Forest Kit/Meshes_DEMO/Stinging_Nettle_1.fbx" id="5_kj56l"]
+[ext_resource type="PackedScene" uid="uid://cy82khqqo8mer" path="res://assets/Stylized Forest Kit/Meshes_DEMO/Blackberry_Bush_1b.fbx" id="6_4mb2f"]
+[ext_resource type="Texture2D" uid="uid://ddprscrpsofah" path="res://demo/assets/textures/ground037_alb_ht.png" id="6_rmg4h"]
+[ext_resource type="PackedScene" uid="uid://g85vluulirij" path="res://assets/Stylized Forest Kit/Meshes_DEMO/Pine_Tree_1.fbx" id="7_6og6e"]
+[ext_resource type="Texture2D" uid="uid://g80pbqtklcws" path="res://demo/assets/textures/ground037_nrm_rgh.png" id="7_jct0t"]
+[ext_resource type="Texture2D" uid="uid://c88j3oj0lf6om" path="res://demo/assets/textures/rock023_alb_ht.png" id="8_1277k"]
+[ext_resource type="Texture2D" uid="uid://dabyathlpy04p" path="res://demo/assets/textures/rock023_nrm_rgh.png" id="9_ygho1"]
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_h3a1y"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"ground_level": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null,
+&"region_blend": null,
+&"world_background_noise": null,
+&"world_noise_fragment_normals": null,
+&"world_noise_height": null,
+&"world_noise_lod_distance": null,
+&"world_noise_max_octaves": null,
+&"world_noise_min_octaves": null,
+&"world_noise_offset": null,
+&"world_noise_scale": null
+}
+world_background = 2
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_4emea"]
+name = "Fern_1a"
+scene_file = ExtResource("1_ruiic")
+density = 1.36204
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_34dyh"]
+name = "Birch_Tree_1"
+id = 1
+scene_file = ExtResource("2_pl8xk")
+density = 0.041912578
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_62wjq"]
+name = "Forest_Grass_1"
+id = 2
+scene_file = ExtResource("3_4mb2f")
+density = 5.5967016
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_n7nyb"]
+name = "Green_Patch_1"
+id = 3
+scene_file = ExtResource("4_6og6e")
+density = 3.4351964
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_caihu"]
+name = "Stinging_Nettle_1"
+id = 4
+scene_file = ExtResource("5_kj56l")
+density = 10.0
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_kj56l"]
+name = "Blackberry_Bush_1b"
+id = 5
+scene_file = ExtResource("6_4mb2f")
+density = 10.0
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_rmg4h"]
+name = "Pine_Tree_1"
+id = 6
+scene_file = ExtResource("7_6og6e")
+density = 0.041923407
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_ql4pa"]
+name = "ground037_alb_ht"
+albedo_texture = ExtResource("6_rmg4h")
+normal_texture = ExtResource("7_jct0t")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_iodse"]
+name = "rock023_alb_ht"
+id = 1
+albedo_texture = ExtResource("8_1277k")
+normal_texture = ExtResource("9_ygho1")
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_dlydb"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_4emea"), SubResource("Terrain3DMeshAsset_34dyh"), SubResource("Terrain3DMeshAsset_62wjq"), SubResource("Terrain3DMeshAsset_n7nyb"), SubResource("Terrain3DMeshAsset_caihu"), SubResource("Terrain3DMeshAsset_kj56l"), SubResource("Terrain3DMeshAsset_rmg4h")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_ql4pa"), SubResource("Terrain3DTextureAsset_iodse")])
+
+[node name="Enviroment" type="Node3D" unique_id=1154179231]
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1804933226]
+data_directory = "res://stages/enviroment"
+material = SubResource("Terrain3DMaterial_h3a1y")
+assets = SubResource("Terrain3DAssets_dlydb")
+displacement_sharpness = 0.5
+top_level = true
+metadata/_edit_lock_ = true

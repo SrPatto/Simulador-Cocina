@@ -28,7 +28,7 @@ var work_done := 0.0
 
 ## Creates an ingredient in the world. Stations use this to spawn recipe outputs.
 static func spawn(ingredient_data: IngredientData, parent: Node, world_position: Vector3) -> Ingredient:
-	var scene := load("res://ingredients/ingredient.tscn") as PackedScene
+	var scene := load("res://ingredient/ingredient.tscn") as PackedScene
 	var instance := scene.instantiate() as Ingredient
 	instance.data = ingredient_data
 	parent.add_child(instance)
@@ -38,6 +38,10 @@ static func spawn(ingredient_data: IngredientData, parent: Node, world_position:
 
 func _ready() -> void:
 	super()
+	# The cutting board freezes ingredients while they rest on it. With the default release mode
+	# (ORIGINAL) a pickable restores the frozen state it had when it was grabbed, so an ingredient
+	# taken off the board would stay frozen in mid-air. Always release ingredients unfrozen.
+	release_mode = ReleaseMode.UNFROZEN
 	add_to_group(&"ingredients")
 	_apply_data()
 
@@ -50,6 +54,10 @@ func _apply_data() -> void:
 	if data == null:
 		return
 	_mesh_instance.mesh = data.mesh
+	_mesh_instance.scale = Vector3.ONE * data.mesh_scale
+	_mesh_instance.position = data.mesh_offset
 	var box := BoxShape3D.new()
 	box.size = data.collision_size
 	_collision_shape.shape = box
+	# The ingredient origin is the bottom center, so the box sits above it.
+	_collision_shape.position = Vector3(0.0, data.collision_size.y * 0.5, 0.0)

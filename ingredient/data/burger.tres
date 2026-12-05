@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_burger.obj" id="1_y3rxo"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="2_u3gjs"]
+
+[resource]
+script = ExtResource("2_u3gjs")
+id = &"burger"
+display_name = "Burger"
+mesh = ExtResource("1_y3rxo")
+mesh_scale = 0.5
+collision_size = Vector3(0.475, 0.4286, 0.475)
+layer_height = 0.4286

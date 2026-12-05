@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_ingredient_carrot_chopped.obj" id="1_nbsi7"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="2_pcvqd"]
+
+[resource]
+script = ExtResource("2_pcvqd")
+id = &"carrot_chopped"
+display_name = "Chopped carrot"
+mesh = ExtResource("1_nbsi7")
+mesh_scale = 0.5
+mesh_offset = Vector3(0.10549724, 0.004398, 0)
+collision_size = Vector3(0.6658495, 0.279337, 0.283143)
+layer_height = 0.279337

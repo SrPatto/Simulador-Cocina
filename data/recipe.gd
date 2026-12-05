@@ -27,9 +27,12 @@ func matches(type: StationType, available: Array[IngredientData], tool_id: Strin
 		return false
 	if available.size() != inputs.size():
 		return false
-	var remaining: Array[IngredientData] = available.duplicate()
+	# Compare by id, so two copies of the same ingredient resource still match.
+	var remaining: Array[StringName] = []
+	for item in available:
+		remaining.append(item.id)
 	for needed in inputs:
-		var index := remaining.find(needed)
+		var index := remaining.find(needed.id)
 		if index == -1:
 			return false
 		remaining.remove_at(index)

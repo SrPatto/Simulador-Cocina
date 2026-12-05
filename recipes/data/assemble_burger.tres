@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_sbq2i"]
+[ext_resource type="Resource" path="res://ingredient/data/bun_bottom.tres" id="2_ao571"]
+[ext_resource type="Resource" path="res://ingredient/data/burger_patty.tres" id="3_8g6ng"]
+[ext_resource type="Resource" path="res://ingredient/data/lettuce_slice.tres" id="4_xcsk8"]
+[ext_resource type="Resource" path="res://ingredient/data/tomato_slice.tres" id="5_trjvg"]
+[ext_resource type="Resource" path="res://ingredient/data/bun_top.tres" id="6_1dp07"]
+[ext_resource type="Resource" path="res://ingredient/data/burger.tres" id="7_htrk2"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="8_igb8b"]
+
+[resource]
+script = ExtResource("8_igb8b")
+id = &"assemble_burger"
+display_name = "Burger"
+station_type = 3
+inputs = Array[ExtResource("1_sbq2i")]([ExtResource("2_ao571"), ExtResource("3_8g6ng"), ExtResource("4_xcsk8"), ExtResource("5_trjvg"), ExtResource("6_1dp07")])
+outputs = Array[ExtResource("1_sbq2i")]([ExtResource("7_htrk2")])
+work_amount = 0.0

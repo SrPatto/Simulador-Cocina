@@ -8,6 +8,9 @@
 size = Vector3(0.25, 1.15, 0.1)
 
 [node name="Knife" type="RigidBody3D" unique_id=1542828154]
+collision_layer = 4
+collision_mask = 5
+picked_up_layer = 65540
 script = ExtResource("1_cfxu1")
 metadata/_custom_type_script = "uid://bfrlpbsqg5lqr"
 
@@ -19,6 +22,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.365, 0)
 shape = SubResource("BoxShape3D_ohyrq")
 
 [node name="Blade" type="Area3D" parent="." unique_id=1444459321]
+collision_layer = 0
+collision_mask = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4632001, 0)
 script = ExtResource("3_vf2xn")
 

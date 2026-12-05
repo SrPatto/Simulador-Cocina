@@ -111,10 +111,14 @@ func _replace_items(consumed: Array[Ingredient], outputs: Array[IngredientData])
 
 ## Lays the ingredients one on top of the other, centered on the board.
 func _restack() -> void:
+	for i in range(_items.size() - 1, -1, -1):
+		if not is_instance_valid(_items[i]):
+			_items.remove_at(i)
 	var basis := _slot_origin.global_basis.orthonormalized()
 	var height := 0.0
 	for item in _items:
-		var offset := basis.y * (height + item.data.layer_height * 0.5)
+		# Ingredient origins are at their bottom center, so no half-height offset is needed.
+		var offset := basis.y * height
 		item.global_transform = Transform3D(basis, _slot_origin.global_position + offset)
 		height += item.data.layer_height
 

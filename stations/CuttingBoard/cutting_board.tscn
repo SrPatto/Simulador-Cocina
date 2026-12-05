@@ -7,7 +7,7 @@
 size = Vector3(1.5, 0.15, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q05tu"]
-size = Vector3(1.5, 0.5, 1)
+size = Vector3(1.5, 2, 1)
 
 [node name="CuttingBoard" type="Node3D" unique_id=847207031]
 script = ExtResource("1_fy0lb")
@@ -22,10 +22,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1035156e-05, 0.07571411, 0
 shape = SubResource("BoxShape3D_ohyrq")
 
 [node name="PlacementArea" type="Area3D" parent="." unique_id=1615141319]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+collision_layer = 0
+collision_mask = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementArea" unique_id=1652122032]
 shape = SubResource("BoxShape3D_q05tu")
 
 [node name="SlotOrigin" type="Marker3D" parent="." unique_id=2072005587]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)

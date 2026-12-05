@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_ingredient_cheese_slice.obj" id="1_uapy7"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="2_8b7dd"]
+
+[resource]
+script = ExtResource("2_8b7dd")
+id = &"cheese_slice"
+display_name = "Cheese slice"
+mesh = ExtResource("1_uapy7")
+mesh_scale = 0.5
+mesh_offset = Vector3(4.917383e-07, 0.04371, 0)
+collision_size = Vector3(0.41216803, 0.052747, 0.412168)
+layer_height = 0.052747

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_lbirt"]
+[ext_resource type="Resource" path="res://ingredient/data/cheese.tres" id="2_jgnxu"]
+[ext_resource type="Resource" path="res://ingredient/data/cheese_slice.tres" id="3_5ch8o"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="4_vjip6"]
+
+[resource]
+script = ExtResource("4_vjip6")
+id = &"cut_cheese"
+display_name = "Slice cheese"
+inputs = Array[ExtResource("1_lbirt")]([ExtResource("2_jgnxu")])
+outputs = Array[ExtResource("1_lbirt")]([ExtResource("3_5ch8o")])
+required_tool = &"knife"
+work_amount = 2.0

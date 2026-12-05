@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_ijn3m"]
+[ext_resource type="Resource" path="res://ingredient/data/lettuce.tres" id="2_4pvmp"]
+[ext_resource type="Resource" path="res://ingredient/data/lettuce_slice.tres" id="3_h5cp5"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="4_h5jrw"]
+
+[resource]
+script = ExtResource("4_h5jrw")
+id = &"cut_lettuce"
+display_name = "Slice lettuce"
+inputs = Array[ExtResource("1_ijn3m")]([ExtResource("2_4pvmp")])
+outputs = Array[ExtResource("1_ijn3m")]([ExtResource("3_h5cp5")])
+required_tool = &"knife"
+work_amount = 2.0
