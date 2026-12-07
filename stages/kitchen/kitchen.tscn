@@ -88,16 +88,16 @@ size = Vector3(0.8000001, 0.90999997, 0.647459)
 
 [node name="kitchen_model" parent="." unique_id=619189989 instance=ExtResource("1_uac6y")]
 
-[node name="bar2" parent="kitchen_model" index="4" unique_id=1411016833]
+[node name="bar2" parent="kitchen_model" index="4" unique_id=1418754657]
 surface_material_override/1 = ExtResource("2_f22sl")
 
-[node name="counter2" parent="kitchen_model" index="6" unique_id=1258258666]
+[node name="counter2" parent="kitchen_model" index="6" unique_id=1554571819]
 surface_material_override/1 = ExtResource("2_f22sl")
 
-[node name="counter23" parent="kitchen_model" index="7" unique_id=94084468]
+[node name="counter23" parent="kitchen_model" index="7" unique_id=678791438]
 surface_material_override/1 = ExtResource("2_f22sl")
 
-[node name="counter32" parent="kitchen_model" index="8" unique_id=1318777922]
+[node name="counter32" parent="kitchen_model" index="8" unique_id=315729143]
 surface_material_override/1 = ExtResource("2_f22sl")
 
 [node name="Collision_shapes" type="Node3D" parent="." unique_id=320648332]
