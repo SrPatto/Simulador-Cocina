@@ -56,6 +56,7 @@ func _apply_data() -> void:
 	_mesh_instance.mesh = data.mesh
 	_mesh_instance.scale = Vector3.ONE * data.mesh_scale
 	_mesh_instance.position = data.mesh_offset
+	_mesh_instance.material_overlay = data.overlay_material
 	var box := BoxShape3D.new()
 	box.size = data.collision_size
 	_collision_shape.shape = box

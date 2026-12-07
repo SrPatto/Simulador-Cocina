@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://citwl0syywu1e"]
+
+[ext_resource type="Script" uid="uid://wqo2ehchdqm8" path="res://stations/WashingSink/washing_sink.gd" id="1_sink"]
+[ext_resource type="PackedScene" uid="uid://b0icbj84f07pn" path="res://assets/sink/Sink.glb" id="3_nnw7r"]
+
+[sub_resource type="BoxShape3D" id="Box_0"]
+size = Vector3(0.08, 0.3, 1.25)
+
+[sub_resource type="BoxShape3D" id="Box_1"]
+size = Vector3(0.08, 0.3, 1.25)
+
+[sub_resource type="BoxShape3D" id="Box_2"]
+size = Vector3(1.67, 0.3, 0.08)
+
+[sub_resource type="BoxShape3D" id="Box_3"]
+size = Vector3(1.67, 0.3, 0.08)
+
+[sub_resource type="BoxShape3D" id="Box_4"]
+size = Vector3(1.67, 0.04, 1.09)
+
+[sub_resource type="BoxShape3D" id="Box_wash"]
+size = Vector3(1.5, 1.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_water"]
+transparency = 1
+albedo_color = Color(0.55, 0.78, 1, 0.55)
+roughness = 0.05
+
+[sub_resource type="CylinderMesh" id="Mesh_jet"]
+material = SubResource("Mat_water")
+top_radius = 0.015
+bottom_radius = 0.02
+height = 0.8
+radial_segments = 8
+rings = 1
+
+[sub_resource type="ParticleProcessMaterial" id="Particles_splash"]
+direction = Vector3(0, 1, 0)
+spread = 55.0
+initial_velocity_min = 0.4
+initial_velocity_max = 0.9
+
+[sub_resource type="SphereMesh" id="Mesh_drop"]
+material = SubResource("Mat_water")
+radius = 0.012
+height = 0.024
+radial_segments = 6
+rings = 3
+
+[node name="WashingSink" type="Node3D" unique_id=521035793]
+script = ExtResource("1_sink")
+
+[node name="Sink" parent="." unique_id=585145588 instance=ExtResource("3_nnw7r")]
+transform = Transform3D(1.3, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1493491284]
+
+[node name="CounterLeft" type="CollisionShape3D" parent="Body" unique_id=1494745874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.51, -0.05)
+shape = SubResource("Box_0")
+
+[node name="CounterRight" type="CollisionShape3D" parent="Body" unique_id=1695034003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88, 0.51, -0.05)
+shape = SubResource("Box_1")
+
+[node name="CounterBack" type="CollisionShape3D" parent="Body" unique_id=1556581707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, -0.64)
+shape = SubResource("Box_2")
+
+[node name="CounterFront" type="CollisionShape3D" parent="Body" unique_id=1974357759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0.54048145)
+shape = SubResource("Box_3")
+
+[node name="BasinFloor" type="CollisionShape3D" parent="Body" unique_id=1271047660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, -0.05)
+shape = SubResource("Box_4")
+
+[node name="WashArea" type="Area3D" parent="." unique_id=1527094953]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WashArea" unique_id=1955924527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, -0.039)
+shape = SubResource("Box_wash")
+
+[node name="TapNozzle" type="Marker3D" parent="." unique_id=2047420981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.2)
+
+[node name="WaterJet" type="MeshInstance3D" parent="TapNozzle" unique_id=1834267341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+visible = false
+mesh = SubResource("Mesh_jet")
+
+[node name="Splash" type="GPUParticles3D" parent="." unique_id=198930314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0.2)
+emitting = false
+amount = 40
+lifetime = 0.45
+process_material = SubResource("Particles_splash")
+draw_pass_1 = SubResource("Mesh_drop")

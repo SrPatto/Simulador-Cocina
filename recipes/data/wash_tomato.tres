@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_yc5ld"]
+[ext_resource type="Resource" path="res://ingredient/data/tomato.tres" id="2_e1nrt"]
+[ext_resource type="Resource" path="res://ingredient/data/tomato_washed.tres" id="3_dqs38"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="4_0hjjo"]
+
+[resource]
+script = ExtResource("4_0hjjo")
+id = &"wash_tomato"
+display_name = "Wash tomato"
+station_type = 4
+inputs = Array[ExtResource("1_yc5ld")]([ExtResource("2_e1nrt")])
+outputs = Array[ExtResource("1_yc5ld")]([ExtResource("3_dqs38")])
+work_amount = 2.0

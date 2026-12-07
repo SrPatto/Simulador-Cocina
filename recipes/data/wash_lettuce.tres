@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_05yvv"]
+[ext_resource type="Resource" path="res://ingredient/data/lettuce.tres" id="2_acdk3"]
+[ext_resource type="Resource" path="res://ingredient/data/lettuce_washed.tres" id="3_vwosx"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="4_5o017"]
+
+[resource]
+script = ExtResource("4_5o017")
+id = &"wash_lettuce"
+display_name = "Wash lettuce"
+station_type = 4
+inputs = Array[ExtResource("1_05yvv")]([ExtResource("2_acdk3")])
+outputs = Array[ExtResource("1_05yvv")]([ExtResource("3_vwosx")])
+work_amount = 2.0

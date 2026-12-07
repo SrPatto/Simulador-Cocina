@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_ingredient_onion.obj" id="1_4kbac"]
+[ext_resource type="Material" path="res://ingredient/materials/wet_overlay.tres" id="2_vcwmc"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="3_24pc4"]
+
+[resource]
+script = ExtResource("3_24pc4")
+id = &"onion_washed"
+display_name = "Washed onion"
+mesh = ExtResource("1_4kbac")
+mesh_scale = 0.5
+mesh_offset = Vector3(0, 0.005667, 0)
+overlay_material = ExtResource("2_vcwmc")
+collision_size = Vector3(0.375, 0.431199, 0.375)
+layer_height = 0.431199

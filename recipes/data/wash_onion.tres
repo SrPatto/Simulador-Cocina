@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_frtm3"]
+[ext_resource type="Resource" path="res://ingredient/data/onion.tres" id="2_1pr3u"]
+[ext_resource type="Resource" path="res://ingredient/data/onion_washed.tres" id="3_8dhqs"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="4_gfomx"]
+
+[resource]
+script = ExtResource("4_gfomx")
+id = &"wash_onion"
+display_name = "Wash onion"
+station_type = 4
+inputs = Array[ExtResource("1_frtm3")]([ExtResource("2_1pr3u")])
+outputs = Array[ExtResource("1_frtm3")]([ExtResource("3_8dhqs")])
+work_amount = 2.0

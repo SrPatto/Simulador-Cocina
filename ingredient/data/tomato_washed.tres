@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_ingredient_tomato.obj" id="1_qfgd6"]
+[ext_resource type="Material" path="res://ingredient/materials/wet_overlay.tres" id="2_nk542"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="3_1s2mx"]
+
+[resource]
+script = ExtResource("3_1s2mx")
+id = &"tomato_washed"
+display_name = "Washed tomato"
+mesh = ExtResource("1_qfgd6")
+mesh_scale = 0.5
+mesh_offset = Vector3(0, 5e-07, 0)
+overlay_material = ExtResource("2_nk542")
+collision_size = Vector3(0.375, 0.35, 0.375)
+layer_height = 0.35

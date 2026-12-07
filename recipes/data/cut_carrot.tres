@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Recipe" format=3]
 
 [ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_nvi3g"]
-[ext_resource type="Resource" path="res://ingredient/data/carrot.tres" id="2_vrdqr"]
+[ext_resource type="Resource" path="res://ingredient/data/carrot_washed.tres" id="2_vrdqr"]
 [ext_resource type="Resource" path="res://ingredient/data/carrot_chopped.tres" id="3_4n0l3"]
 [ext_resource type="Script" path="res://data/recipe.gd" id="4_cjasx"]
 

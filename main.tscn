@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d0rvgn6um66sp"]
 
-[ext_resource type="PackedScene" uid="uid://c420ocmum73yg" path="res://stages/kitchen/kitchen.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cof1fy6lb68k6" path="res://stages/kitchen/kitchen.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://ces1j6plojyra" path="res://addons/godot-xr-tools/xr/start_xr.gd" id="1_lquwl"]
 [ext_resource type="Script" uid="uid://b18kkstg643yw" path="res://addons/godot-xr-tools/functions/function_pickup.gd" id="2_7mycd"]
 [ext_resource type="Script" uid="uid://ck4yn3hxuobj7" path="res://addons/godot-xr-tools/player/player_body.gd" id="2_kek77"]
@@ -11,9 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="7_mvturn"]
 [ext_resource type="PackedScene" uid="uid://hraqpidpmkyh" path="res://stations/CuttingBoard/cutting_board.tscn" id="9_board"]
 [ext_resource type="Script" uid="uid://c88uf425lio5m" path="res://demo/demo_spawner.gd" id="10_demo"]
+[ext_resource type="PackedScene" uid="uid://citwl0syywu1e" path="res://stations/WashingSink/washing_sink.tscn" id="10_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://c1refkuka0byc" path="res://stages/enviroment/enviroment.tscn" id="12_dg77c"]
-[ext_resource type="PackedScene" uid="uid://b4vfgby1dudte" path="res://assets/fbx/KA-F1000_FridgeFreezer_V1.fbx" id="13_w48qg"]
-[ext_resource type="PackedScene" uid="uid://dpaeol2dpo5be" path="res://assets/fbx/KA-F600_Stove_V1.fbx" id="14_vivmo"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kek77"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -36,7 +35,7 @@ metadata/_custom_type_script = "uid://ces1j6plojyra"
 environment = SubResource("Environment_efxa6")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1657598277]
-transform = Transform3D(-0.49436504, -0.7933534, -0.3552374, -0.5835413, -2.5507399e-08, 0.8120835, -0.64426917, 0.60876137, -0.46295443, 0, 0, 0)
+transform = Transform3D(-0.70664537, 0.06757726, -0.7043333, -0.577532, 0.52001196, 0.6293203, 0.4087897, 0.85148126, -0.32843608, 0, 0, 0)
 shadow_enabled = true
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1012059864]
@@ -80,49 +79,39 @@ metadata/_custom_type_script = "uid://b18kkstg643yw"
 [node name="RightHand" parent="XROrigin3D/Right_hand" unique_id=1040296044 instance=ExtResource("6_dg77c")]
 
 [node name="Knife" parent="." unique_id=1542828154 instance=ExtResource("4_272bh")]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.60030067, 1.9227133, 0.10699868)
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -2.374062, 1.9227133, -4.0416603)
 picked_up_layer = 65536
 
 [node name="CuttingBoard" parent="." unique_id=1791498959 instance=ExtResource("9_board")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0343838, 1.25, -4.0109687)
 
-[node name="DemoSpawner" type="Node3D" parent="." unique_id=1771000001 node_paths=PackedStringArray("reset_controller", "knife")]
+[node name="WashingSink" parent="." unique_id=521035793 instance=ExtResource("10_ycdy4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.08, 0.6, 0)
+
+[node name="PantrySpawner" type="Node3D" parent="." unique_id=1771000001 node_paths=PackedStringArray("reset_controller", "knife")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.266, 0.5, 7.5)
 script = ExtResource("10_demo")
 reset_controller = NodePath("../XROrigin3D/Right_hand")
 knife = NodePath("../Knife")
 
-[node name="tomato" type="Marker3D" parent="DemoSpawner" unique_id=1279256341]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.3, -0.6)
+[node name="tomato" type="Marker3D" parent="PantrySpawner" unique_id=1279256341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.35, -1)
 
-[node name="lettuce" type="Marker3D" parent="DemoSpawner" unique_id=1953218514]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.3, 0)
+[node name="lettuce" type="Marker3D" parent="PantrySpawner" unique_id=1953218514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.35, 0)
 
-[node name="cheese" type="Marker3D" parent="DemoSpawner" unique_id=649771980]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.3, 0.6)
+[node name="cheese" type="Marker3D" parent="PantrySpawner" unique_id=649771980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.35, 1)
 
-[node name="bun_bottom" type="Marker3D" parent="DemoSpawner" unique_id=1339421976]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.3, -0.6)
+[node name="bun_bottom" type="Marker3D" parent="PantrySpawner" unique_id=1339421976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.9, -11.4)
 
-[node name="burger_patty" type="Marker3D" parent="DemoSpawner" unique_id=1814234100]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.3, 0)
+[node name="burger_patty" type="Marker3D" parent="PantrySpawner" unique_id=1814234100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.64, 0.9, -11.4)
 
-[node name="bun_top" type="Marker3D" parent="DemoSpawner" unique_id=929120608]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.3, 0.6)
-
-[node name="Kitchen" parent="." unique_id=423128433 instance=ExtResource("1_ig7tw")]
-
-[node name="Label3D" type="Label3D" parent="Kitchen/kitchen_wall4" parent_id_path=PackedInt32Array(423128433, 1199977067) index="2" unique_id=1370733443]
-transform = Transform3D(-3.4969112e-08, 0, -1, 0, 1, 0, 0.8, 0, -4.371139e-08, -0.2, 0.001, 2.5)
-text = "ESCENARIO DE PRUEBAS
-- Testeo de Fisicas"
-font_size = 64
+[node name="bun_top" type="Marker3D" parent="PantrySpawner" unique_id=929120608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 0.9, -11.4)
 
 [node name="Enviroment" parent="." unique_id=1154179231 instance=ExtResource("12_dg77c")]
 
-[node name="KA-F1000_FridgeFreezer_V1" parent="." unique_id=1484142589 instance=ExtResource("13_w48qg")]
-transform = Transform3D(-6.556708e-08, 0, 2, 0, 1.5, 0, -1.5, 0, -8.742278e-08, -4.8, 0.25, 4.75)
-
-[node name="KA-F600_Stove_V1" parent="." unique_id=1179773961 instance=ExtResource("14_vivmo")]
-transform = Transform3D(3.5, 0, 0, 0, 1.2, 0, 0, 0, 2.5, -0.3000002, 0.25, -4.799999)
-
-[editable path="Kitchen"]
+[node name="Kitchen" parent="." unique_id=77068877 instance=ExtResource("1_ig7tw")]

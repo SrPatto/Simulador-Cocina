@@ -11,6 +11,8 @@ extends Resource
 @export var mesh_scale: float = 1.0
 ## Moves the mesh so the ingredient origin sits at the bottom center of the model.
 @export var mesh_offset: Vector3 = Vector3.ZERO
+## Optional material drawn on top of the mesh (used for the wet look of washed ingredients).
+@export var overlay_material: Material
 ## Size of the box collider generated for the physical ingredient (already scaled).
 @export var collision_size: Vector3 = Vector3(0.1, 0.1, 0.1)
 ## Height used when this ingredient is stacked on the cutting board (already scaled).

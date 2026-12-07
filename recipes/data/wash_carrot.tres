@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_edskx"]
+[ext_resource type="Resource" path="res://ingredient/data/carrot.tres" id="2_t8d8i"]
+[ext_resource type="Resource" path="res://ingredient/data/carrot_washed.tres" id="3_h346u"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="4_11j2e"]
+
+[resource]
+script = ExtResource("4_11j2e")
+id = &"wash_carrot"
+display_name = "Wash carrot"
+station_type = 4
+inputs = Array[ExtResource("1_edskx")]([ExtResource("2_t8d8i")])
+outputs = Array[ExtResource("1_edskx")]([ExtResource("3_h346u")])
+work_amount = 2.0

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_ingredient_carrot.obj" id="1_uubyj"]
+[ext_resource type="Material" path="res://ingredient/materials/wet_overlay.tres" id="2_wde5p"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="3_653t0"]
+
+[resource]
+script = ExtResource("3_653t0")
+id = &"carrot_washed"
+display_name = "Washed carrot"
+mesh = ExtResource("1_uubyj")
+mesh_scale = 0.5
+mesh_offset = Vector3(0, 0.2925115, 0.0017757565)
+overlay_material = ExtResource("2_wde5p")
+collision_size = Vector3(0.28, 0.635, 0.2764485)
+layer_height = 0.635

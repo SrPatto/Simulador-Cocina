@@ -68,4 +68,6 @@ func _describe(recipe: Recipe) -> String:
 			return "Cook on the pan for %d seconds" % int(recipe.work_amount)
 		Recipe.StationType.ASSEMBLY:
 			return "Stack the ingredients on the cutting board"
+		Recipe.StationType.WASHING:
+			return "Hold under the tap for %d seconds" % int(recipe.work_amount)
 	return ""

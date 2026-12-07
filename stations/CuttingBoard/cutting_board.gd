@@ -13,9 +13,18 @@ extends Node3D
 ##   └─ SlotOrigin (Marker3D)                <- center of the board surface, +Y pointing up
 
 signal recipe_completed(recipe: Recipe)
+## Emitted when the knife hits an ingredient that must be washed before it can be cut.
+signal needs_washing(ingredient: Ingredient)
+
+## How long the "wash it first" hint stays visible.
+@export var hint_seconds: float = 2.0
 
 @onready var _placement_area: Area3D = $PlacementArea
 @onready var _slot_origin: Marker3D = $SlotOrigin
+## Optional Label3D child named "HintLabel" (hidden by default).
+@onready var _hint: Label3D = get_node_or_null("HintLabel")
+
+var _hint_tween: Tween
 
 ## Ingredients currently resting on the board, bottom to top.
 var _items: Array[Ingredient] = []
@@ -59,12 +68,28 @@ func _on_tool_hit(ingredient: Ingredient, tool_id: StringName) -> void:
 	var inputs: Array[IngredientData] = [ingredient.data]
 	var recipe := RecipeDatabase.find_recipe(Recipe.StationType.CUTTING, inputs, tool_id)
 	if recipe == null:
+		# Nothing to cut: maybe it only needs a wash first.
+		if RecipeDatabase.find_recipe(Recipe.StationType.WASHING, inputs) != null:
+			needs_washing.emit(ingredient)
+			_show_hint("Wash it first!")
 		return
 	ingredient.work_done += 1.0
 	if ingredient.work_done >= recipe.work_amount:
 		var consumed: Array[Ingredient] = [ingredient]
 		_replace_items(consumed, recipe.outputs)
 		recipe_completed.emit(recipe)
+
+
+func _show_hint(text: String) -> void:
+	if _hint == null:
+		return
+	_hint.text = text
+	_hint.visible = true
+	if _hint_tween != null:
+		_hint_tween.kill()
+	_hint_tween = create_tween()
+	_hint_tween.tween_interval(hint_seconds)
+	_hint_tween.tween_callback(_hint.hide)
 
 
 func _place(ingredient: Ingredient) -> void:

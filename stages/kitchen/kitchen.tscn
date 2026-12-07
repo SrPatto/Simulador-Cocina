@@ -1,579 +1,315 @@
-[gd_scene format=3 uid="uid://c420ocmum73yg"]
-
-[node name="Kitchen" type="Node3D" unique_id=423128433]
-
-[node name="kitchen_Ceiling" type="CSGBox3D" parent="." unique_id=39337203]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
-use_collision = true
-size = Vector3(10, 0.5, 10)
-
-[node name="CeilingPillar" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=1869501505]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -4.75)
-size = Vector3(10, 1, 0.5)
-
-[node name="CeilingPillar2" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=850664497]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 4.75)
-size = Vector3(10, 1, 0.5)
-
-[node name="CeilingPillar3" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=1479073603]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 1.5)
-size = Vector3(10, 1, 0.5)
-
-[node name="CeilingPillar4" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=1887930591]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -1.5)
-size = Vector3(10, 1, 0.5)
-
-[node name="CeilingSmallPillar" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=984533741]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, -0.125, 0)
-size = Vector3(0.3, 0.75, 9)
-
-[node name="CeilingSmallPillar2" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=862615194]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, -0.125, 0)
-size = Vector3(0.25, 0.75, 9)
-
-[node name="CeilingSmallPillar3" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=659130511]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, -0.125, 0)
-size = Vector3(0.25, 0.75, 9)
-
-[node name="CeilingSmallPillar4" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=1223181249]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.925, -0.125, 0)
-size = Vector3(0.25, 0.75, 9)
-
-[node name="CeilingSmallPillar5" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=1766310968]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, -0.125, 0)
-size = Vector3(0.25, 0.75, 9)
-
-[node name="CeilingSmallPillar6" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=1995338978]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.975, -0.125, 0)
-size = Vector3(0.25, 0.75, 9)
-
-[node name="CeilingSmallPillar7" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=1000966767]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
-size = Vector3(0.25, 0.75, 9)
-
-[node name="CeilingSmallPillar8" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=982070402]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.975, -0.125, 0)
-size = Vector3(0.25, 0.75, 9)
-
-[node name="CeilingSmallPillar9" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=1010312485]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, -0.125, 0)
-size = Vector3(0.25, 0.75, 9)
-
-[node name="CeilingSmallPillar10" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=1075428448]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.925, -0.125, 0)
-size = Vector3(0.25, 0.75, 9)
-
-[node name="CeilingSmallPillar11" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=670467782]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.925, -0.125, 0)
-size = Vector3(0.25, 0.75, 9)
-
-[node name="CeilingSmallPillar12" type="CSGBox3D" parent="kitchen_Ceiling" unique_id=648490159]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, -0.125, 0)
-size = Vector3(0.25, 0.75, 9)
-
-[node name="kitchen_wall" type="CSGBox3D" parent="." unique_id=42727628]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -4.9)
-use_collision = true
-size = Vector3(10, 4, 0.2)
-
-[node name="window" type="CSGBox3D" parent="kitchen_wall" unique_id=612958083]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.20000005, 0)
-operation = 2
-size = Vector3(1, 1.5, 0.2)
-
-[node name="window2" type="CSGBox3D" parent="kitchen_wall" unique_id=167827475]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.2, 0)
-operation = 2
-size = Vector3(1, 1.5, 0.2)
-
-[node name="window1_wall1" type="CSGCombiner3D" parent="." unique_id=30325933]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2.45, -4.9)
-
-[node name="CSGBox3D" type="CSGBox3D" parent="window1_wall1" unique_id=1037312925]
-size = Vector3(1, 1.5, 0.01)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="window1_wall1" unique_id=989211503]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.213, 0.338, 0)
-operation = 2
-size = Vector3(0.375, 0.625, 0.02)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="window1_wall1" unique_id=618162360]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.213, 0.338, 0)
-operation = 2
-size = Vector3(0.375, 0.625, 0.02)
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="window1_wall1" unique_id=1312230877]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.213, -0.338, 0)
-operation = 2
-size = Vector3(0.375, 0.625, 0.02)
-
-[node name="CSGBox3D5" type="CSGBox3D" parent="window1_wall1" unique_id=1192665424]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.213, -0.338, 0)
-operation = 2
-size = Vector3(0.375, 0.625, 0.02)
-
-[node name="window2_wall1" type="CSGCombiner3D" parent="." unique_id=1932348977]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.45, -4.9)
-
-[node name="CSGBox3D" type="CSGBox3D" parent="window2_wall1" unique_id=2030445588]
-size = Vector3(1, 1.5, 0.01)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="window2_wall1" unique_id=2021483763]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.213, 0.338, 0)
-operation = 2
-size = Vector3(0.375, 0.625, 0.02)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="window2_wall1" unique_id=2061946852]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.213, 0.338, 0)
-operation = 2
-size = Vector3(0.375, 0.625, 0.02)
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="window2_wall1" unique_id=65634633]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.213, -0.338, 0)
-operation = 2
-size = Vector3(0.375, 0.625, 0.02)
-
-[node name="CSGBox3D5" type="CSGBox3D" parent="window2_wall1" unique_id=583867082]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.213, -0.338, 0)
-operation = 2
-size = Vector3(0.375, 0.625, 0.02)
-
-[node name="kitchen_wall2" type="CSGBox3D" parent="." unique_id=229365534]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 4.9)
-use_collision = true
-size = Vector3(10, 4, 0.2)
-
-[node name="kitchen_pantry_door" type="CSGBox3D" parent="kitchen_wall2" unique_id=514311051]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.75, 0)
-operation = 2
-size = Vector3(2, 2.5, 0.4)
-
-[node name="kitchen_box_door" type="CSGBox3D" parent="kitchen_wall2" unique_id=1592009573]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -1, 0)
-operation = 2
-size = Vector3(3, 2, 0.4)
-
-[node name="kitchen_cylinder_door" type="CSGCylinder3D" parent="kitchen_wall2" unique_id=1639598017]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.8, 0, 1, -3.4969112e-08, 3, 0, 0)
-operation = 2
-radius = 1.5
-height = 0.4
-sides = 24
-
-[node name="fake-door" type="CSGCombiner3D" parent="." unique_id=536263257]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 5)
-use_collision = true
-
-[node name="kitchen_box_door" type="CSGBox3D" parent="fake-door" unique_id=2027186424]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -1, 0)
-size = Vector3(3, 2, 0.1)
-
-[node name="kitchen_cylinder_door" type="CSGCylinder3D" parent="fake-door" unique_id=1797338261]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.8, 0, 1, -3.4969112e-08, 3, 0, 0)
-radius = 1.5
-height = 0.1
-sides = 24
-
-[node name="kitchen_wall3" type="CSGBox3D" parent="." unique_id=1134739484]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 2.25, 4.7683716e-07)
-use_collision = true
-size = Vector3(0.2, 4, 9.6)
-
-[node name="window_cylinder" type="CSGCylinder3D" parent="kitchen_wall3" unique_id=729965788]
-transform = Transform3D(-3.4969112e-08, -1, 0, 0.8, -4.371139e-08, 0, 0, 0, 1, 0, 0.5539031, 0)
-operation = 2
-radius = 1.0
-height = 0.3
-sides = 24
-
-[node name="window_box" type="CSGBox3D" parent="kitchen_wall3" unique_id=32872172]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09609699, 0)
-operation = 2
-size = Vector3(0.3, 1.3, 2)
-
-[node name="window_wall3" type="CSGCombiner3D" parent="." unique_id=608604440]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 2.804, 4.7683716e-07)
-
-[node name="window_frame" type="CSGCombiner3D" parent="window_wall3" unique_id=1404482900]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5539999, 0)
-
-[node name="CSGBox3D" type="CSGBox3D" parent="window_wall3/window_frame" unique_id=1313556622]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09609699, 0)
-size = Vector3(0.01, 1.3, 2)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="window_wall3/window_frame/CSGBox3D" unique_id=782118327]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.313, 0.713)
-operation = 2
-size = Vector3(0.02, 0.475, 0.375)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="window_wall3/window_frame/CSGBox3D" unique_id=873879998]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.313, 0.288)
-operation = 2
-size = Vector3(0.02, 0.475, 0.375)
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="window_wall3/window_frame/CSGBox3D" unique_id=2101171937]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.213, 0.713)
-operation = 2
-size = Vector3(0.02, 0.475, 0.375)
-
-[node name="CSGBox3D5" type="CSGBox3D" parent="window_wall3/window_frame/CSGBox3D" unique_id=1926266850]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.213, 0.288)
-operation = 2
-size = Vector3(0.02, 0.475, 0.375)
-
-[node name="CSGBox3D6" type="CSGBox3D" parent="window_wall3/window_frame/CSGBox3D" unique_id=1537027350]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.313, -0.713)
-operation = 2
-size = Vector3(0.02, 0.475, 0.375)
-
-[node name="CSGBox3D7" type="CSGBox3D" parent="window_wall3/window_frame/CSGBox3D" unique_id=236668728]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.313, -0.288)
-operation = 2
-size = Vector3(0.02, 0.475, 0.375)
-
-[node name="CSGBox3D8" type="CSGBox3D" parent="window_wall3/window_frame/CSGBox3D" unique_id=11312391]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.213, -0.713)
-operation = 2
-size = Vector3(0.02, 0.475, 0.375)
-
-[node name="CSGBox3D9" type="CSGBox3D" parent="window_wall3/window_frame/CSGBox3D" unique_id=1698891360]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.213, -0.288)
-operation = 2
-size = Vector3(0.02, 0.475, 0.375)
-
-[node name="window_frame2" type="CSGCombiner3D" parent="window_wall3" unique_id=1389676889]
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="window_wall3/window_frame2" unique_id=365922899]
-transform = Transform3D(-3.4969112e-08, -0.8, 0, 0.8, -3.4969112e-08, 0, 0, 0, 1, 0, 0, 0)
-radius = 1.0
-height = 0.01
-sides = 24
-
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="window_wall3/window_frame2/CSGCylinder3D" unique_id=1122830355]
-transform = Transform3D(0.99999994, 3.5527137e-15, 0, -3.5527137e-15, 0.99999994, 0, 0, 0, 1, 0, 0, 0)
-operation = 2
-radius = 0.8
-height = 0.02
-sides = 24
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="window_wall3/window_frame2/CSGCylinder3D" unique_id=1748648531]
-transform = Transform3D(-5.463855e-08, 1.2499758, 0, -1.2499758, -5.463855e-08, 0, 0, 0, 1, 0.50000024, 0, 0)
-size = Vector3(0.01, 0.8, 0.05)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="window_wall3/window_frame2/CSGCylinder3D" unique_id=330488999]
-transform = Transform3D(-3.8296406e-08, 0.8761195, 0.71325034, -1.2499756, -5.463818e-08, -7.1054274e-15, 3.8970708e-08, -0.89154583, 0.70090926, 0.35, 0, -0.35)
-size = Vector3(0.01, 0.8, 0.05)
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="window_wall3/window_frame2/CSGCylinder3D" unique_id=174665645]
-transform = Transform3D(-3.863502e-08, 0.88386637, -0.7071067, -1.2499756, -5.463818e-08, 0, -3.863502e-08, 0.88386637, 0.7071067, 0.35, 0, 0.35)
-size = Vector3(0.01, 0.8, 0.05)
-
-[node name="CSGBox3D" type="CSGBox3D" parent="window_wall3/window_frame2" unique_id=2124949181]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
-operation = 2
-size = Vector3(0.02, 0.8, 2)
-
-[node name="kitchen_wall4" type="CSGBox3D" parent="." unique_id=1199977067]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 2.25, 4.7683716e-07)
-use_collision = true
-size = Vector3(0.2, 4, 9.6)
-
-[node name="kitchen_exit_door" type="CSGBox3D" parent="kitchen_wall4" unique_id=947596341]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -1, -1)
-operation = 2
-size = Vector3(0.4, 2, 3)
-
-[node name="kitchen_exit_door2" type="CSGCylinder3D" parent="kitchen_wall4" unique_id=1610970527]
-transform = Transform3D(-3.4969112e-08, -1, 0, 0.8, -4.371139e-08, 0, 0, 0, 1, 0, 0.001, -0.988)
-operation = 2
-radius = 1.5
-height = 0.4
-sides = 24
-
-[node name="cooker_hood" type="CSGBox3D" parent="." unique_id=1798174021]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.754, 3, -4.05)
-size = Vector3(2, 1.5, 1.5)
-
-[node name="arch" type="CSGCombiner3D" parent="cooker_hood" unique_id=802291355]
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="cooker_hood/arch" unique_id=1089054227]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
-size = Vector3(2, 1.5, 1.5)
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="cooker_hood/arch/CSGBox3D4" unique_id=191569330]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.75, 0.75)
-operation = 2
-radius = 1.5
-height = 2.1
-sides = 24
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="cooker_hood/arch" unique_id=1816510592]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.67350006, 0.5652001)
-radius = 0.2
-sides = 16
-
-[node name="CSGBox3D" type="CSGBox3D" parent="cooker_hood/arch" unique_id=1972016901]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
-operation = 2
-size = Vector3(1.5, 1.5, 1.5)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="cooker_hood" unique_id=1727775507]
-transform = Transform3D(0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0, 1, -1.3, 0.2, 0)
-operation = 2
-size = Vector3(1, 1.5, 1.5)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="cooker_hood" unique_id=127002860]
-transform = Transform3D(0.96592575, -0.258819, 0, 0.258819, 0.96592575, 0, 0, 0, 1, 1.3, 0.2, 0)
-operation = 2
-size = Vector3(1, 1.5, 1.5)
-
-[node name="CSGBox3D" type="CSGBox3D" parent="cooker_hood" unique_id=1975361638]
-transform = Transform3D(1, 0, 0, 0, 0.8660253, 0.49999997, 0, -0.49999997, 0.8660253, 0, 0.28731894, 0.8080127)
-operation = 2
-size = Vector3(2, 1.8, 1)
-
-[node name="counter" type="CSGBox3D" parent="." unique_id=1066997279]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0500007, 0.75, -0.79999924)
-use_collision = true
-size = Vector3(1.5, 1, 8)
-
-[node name="counter2" type="CSGBox3D" parent="." unique_id=87787125]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8000002, 0.75, -4.049999)
-use_collision = true
-size = Vector3(3, 1, 1.5)
-
-[node name="counter3" type="CSGBox3D" parent="." unique_id=795609521]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3000002, 0.75, -4.049999)
-use_collision = true
-size = Vector3(3, 1, 1.5)
-
-[node name="bar" type="CSGBox3D" parent="." unique_id=1168552193]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.75, 0)
-operation = 1
-use_collision = true
-size = Vector3(3, 1, 1.5)
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="bar" unique_id=1912588506]
-transform = Transform3D(-3.4969112e-08, -1, 0, 0.8, -4.371139e-08, 0, 0, 0, 1, 0.049999952, -0.099999964, 0)
-operation = 2
-height = 3.1
-sides = 24
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="bar" unique_id=2029947871]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.225, 0)
-operation = 2
-size = Vector3(3, 0.25, 1)
-
-[node name="CSGBox3D" type="CSGBox3D" parent="bar" unique_id=2097833283]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.425, 0)
-size = Vector3(3, 0.15, 1.5)
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="bar" unique_id=754812636]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.025, 0)
-operation = 2
-size = Vector3(2.5, 0.65, 1.5)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="bar" unique_id=416342482]
-size = Vector3(2.5, 1, 1)
-
-[node name="pantry_Ceiling" type="CSGBox3D" parent="." unique_id=41272731]
-transform = Transform3D(-0.00011138519, 0, 1, 0, 1, 0, -1, 0, -0.00011138519, -1.5000443, 4, 7.4999995)
-use_collision = true
-size = Vector3(5, 1.5, 4.8)
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="pantry_Ceiling" unique_id=1673726781]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.099999905, -0.75, -3.5762787e-07)
-operation = 2
-radius = 1.4
-height = 4.8
-sides = 24
-
-[node name="pantry_wall" type="CSGBox3D" parent="." unique_id=401833976]
-transform = Transform3D(-0.00011138519, 0, 1, 0, 1, 0, -1, 0, -0.00011138519, -3.8000445, 1.75, 7.500256)
-use_collision = true
-size = Vector3(5, 3, 0.2)
-
-[node name="pantry_wall2" type="CSGBox3D" parent="." unique_id=536551910]
-transform = Transform3D(-0.00011138519, 0, 1, 0, 1, 0, -1, 0, -0.00011138519, 0.79995584, 1.75, 7.499744)
-use_collision = true
-size = Vector3(5, 3, 0.2)
-
-[node name="pantry_wall3" type="CSGBox3D" parent="." unique_id=591905954]
-transform = Transform3D(-0.00011138519, 0, 1, 0, 1, 0, -1, 0, -0.00011138519, -1.4997773, 1.75, 9.9)
-use_collision = true
-size = Vector3(0.2, 3, 4.8)
-
-[node name="pantry_shelf" type="CSGBox3D" parent="." unique_id=115750059]
-transform = Transform3D(-0.00011138519, 0, 1, 0, 1, 0, -1, 0, -0.00011138519, -3.400045, 1.75, 7.5002117)
-use_collision = true
-size = Vector3(5, 3, 1)
-
-[node name="pantry_shelf3" type="CSGBox3D" parent="pantry_shelf" unique_id=237522380]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
-operation = 2
-size = Vector3(5, 1, 1)
-
-[node name="pantry_shelf4" type="CSGBox3D" parent="pantry_shelf" unique_id=1973751090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-operation = 2
-size = Vector3(5, 1, 1)
-
-[node name="pantry_shelf2" type="CSGBox3D" parent="." unique_id=603745997]
-transform = Transform3D(-0.00011138519, 0, 1, 0, 1, 0, -1, 0, -0.00011138519, 0.39995527, 1.75, 7.4997883)
-use_collision = true
-size = Vector3(5, 3, 1)
-
-[node name="pantry_shelf3" type="CSGBox3D" parent="pantry_shelf2" unique_id=1075393684]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
-operation = 2
-size = Vector3(5, 1, 1)
-
-[node name="pantry_shelf4" type="CSGBox3D" parent="pantry_shelf2" unique_id=755854100]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-operation = 2
-size = Vector3(5, 1, 1)
-
-[node name="pilar3" type="CSGBox3D" parent="." unique_id=352715582]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.25, -3.5)
-use_collision = true
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="pilar3" unique_id=83354791]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-height = 1.5
-
-[node name="pilar2" type="CSGBox3D" parent="." unique_id=965486907]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0.25, -3.5)
-use_collision = true
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="pilar2" unique_id=1571800490]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-height = 1.5
-
-[node name="pilar" type="CSGBox3D" parent="." unique_id=451389745]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.25, -3.5)
-use_collision = true
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="pilar" unique_id=1112217786]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-height = 1.5
-
-[node name="arcades" type="CSGBox3D" parent="." unique_id=1069213495]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 3.25, -3.5)
-use_collision = true
-size = Vector3(9, 2, 1)
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="arcades" unique_id=2094669339]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 2, -1, 0)
-operation = 2
-radius = 1.5
-height = 1.5
-sides = 24
-
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="arcades" unique_id=1932391139]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, -1, 0)
-operation = 2
-radius = 1.5
-height = 1.5
-sides = 24
-
-[node name="arcades_wall" type="CSGBox3D" parent="." unique_id=2087110845]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2.25, 1.9)
-use_collision = true
-size = Vector3(9, 4, 0.2)
-
-[node name="kitchen_box_door" type="CSGBox3D" parent="arcades_wall" unique_id=1121924796]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -1, 0)
-operation = 2
-size = Vector3(3, 2, 0.4)
-
-[node name="kitchen_cylinder_door" type="CSGCylinder3D" parent="arcades_wall" unique_id=1876048113]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.8, 0, 1, -3.4969112e-08, -2, 0, 0)
-operation = 2
-radius = 1.5
-height = 0.4
-sides = 24
-
-[node name="fake-door2" type="CSGCombiner3D" parent="." unique_id=1216736072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 2.25, 2)
-use_collision = true
-
-[node name="kitchen_box_door" type="CSGBox3D" parent="fake-door2" unique_id=821661627]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-size = Vector3(3, 2, 0.1)
-
-[node name="kitchen_cylinder_door" type="CSGCylinder3D" parent="fake-door2" unique_id=1881292844]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -0.8, 0, 1, -3.4969112e-08, 0, 0, 0)
-radius = 1.5
-height = 0.1
-sides = 24
-
-[node name="arcades_wall2" type="CSGBox3D" parent="." unique_id=440270749]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 2.25, -3)
-use_collision = true
+[gd_scene format=3 uid="uid://cof1fy6lb68k6"]
+
+[ext_resource type="PackedScene" uid="uid://coye7ixnhnr8" path="res://stages/kitchen/3Dmodel/kitchen_model.glb" id="1_uac6y"]
+[ext_resource type="Material" uid="uid://dg71b34y11a8j" path="res://stages/kitchen/3Dmodel/azulejos_shader.tres" id="2_f22sl"]
+[ext_resource type="PackedScene" uid="uid://6scqx1yfxnid" path="res://assets/lightdreamerlabs-3d-kitchenette-pack/kitchennette-fridge.glb" id="4_yocdq"]
+[ext_resource type="PackedScene" uid="uid://3hht70r6gved" path="res://assets/lightdreamerlabs-3d-kitchenette-pack/kitchennette-stove.glb" id="5_4il8p"]
+[ext_resource type="PackedScene" uid="uid://cblkbnra7nfiv" path="res://assets/Pots/MBJ_PlantPack01_Pot01_LOD3_v001.fbx" id="5_iuomd"]
+[ext_resource type="PackedScene" uid="uid://c2vsin3r6ej2h" path="res://assets/Plants/MaterialBased/MBJ_PlantPack01_Plant01v001.fbx" id="6_x86di"]
+[ext_resource type="PackedScene" uid="uid://fwcs78d6p5s0" path="res://assets/Pots/MBJ_PlantPack01_Pot03_LOD3_v001.fbx" id="7_lyaog"]
+[ext_resource type="PackedScene" uid="uid://85ffeu3tj5rl" path="res://assets/Plants/MaterialBased/MBJ_PlantPack01_Plant02v001.fbx" id="8_18otj"]
+[ext_resource type="PackedScene" uid="uid://d1tusykd8677s" path="res://assets/Pots/MBJ_PlantPack01_Pot02_LOD3_v001.fbx" id="9_oqwyg"]
+[ext_resource type="PackedScene" uid="uid://bd7476oc1hhsa" path="res://assets/Plants/MaterialBased/MBJ_PlantPack01_Plant04v001.fbx" id="10_bfcdw"]
+[ext_resource type="PackedScene" uid="uid://b3a5n8trincpe" path="res://assets/Pots/MBJ_PlantPack01_Pot04_LOD3_v001.fbx" id="11_4b7wh"]
+[ext_resource type="PackedScene" uid="uid://bm0gexvtg7ehd" path="res://assets/Plants/MaterialBased/MBJ_PlantPack01_Plant05v001.fbx" id="12_wsysc"]
+[ext_resource type="PackedScene" uid="uid://b6loeeurnp6wi" path="res://assets/Pots/MBJ_PlantPack01_Pot05_LOD3_v001.fbx" id="13_brwoj"]
+[ext_resource type="PackedScene" uid="uid://l3ogyqlof5oa" path="res://assets/Plants/MaterialBased/MBJ_PlantPack01_Plant03v001.fbx" id="14_eu4ay"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uac6y"]
+size = Vector3(9, 5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f22sl"]
+size = Vector3(10.000001, 1, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mkp1x"]
+size = Vector3(9, 4.0347586, 0.20000017)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aeqw5"]
 size = Vector3(1, 5, 10)
 
-[node name="arcades_Ceiling" type="CSGBox3D" parent="." unique_id=1838984224]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4.5, -1)
-use_collision = true
-size = Vector3(10, 0.5, 6)
+[sub_resource type="BoxShape3D" id="BoxShape3D_8edsd"]
+size = Vector3(3.0000002, 1, 1.5000001)
 
-[node name="CeilingPillar" type="CSGBox3D" parent="arcades_Ceiling" unique_id=1821524016]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 2.75)
-size = Vector3(10, 1, 0.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_yocdq"]
+size = Vector3(1.5, 1, 8)
 
-[node name="CeilingSmallPillar" type="CSGBox3D" parent="arcades_Ceiling" unique_id=1066050532]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.105, -0.125, -0.25)
-size = Vector3(0.3, 0.75, 5.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_4il8p"]
+size = Vector3(3, 1, 1.5)
 
-[node name="CeilingSmallPillar2" type="CSGBox3D" parent="arcades_Ceiling" unique_id=1394249058]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.11, -0.125, -0.25)
-size = Vector3(0.3, 0.75, 5.5)
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_iuomd"]
+data = PackedVector3Array(1, 0.39999998, -0.75, 1.5, -0.39999998, -0.75, 1.5, 0.39999998, -0.75, 1, 0.39999998, -0.75, 1, -0.39999998, -0.75, 1.5, -0.39999998, -0.75, -1.5, 0.39999998, -0.75, 1, -0.39999998, -0.75, 1, 0.39999998, -0.75, -1.5, 0.39999998, -0.75, -1.5, -0.39999998, -0.75, 1, -0.39999998, -0.75, 1.5, -0.39999998, 0.75, 1.5, 0.39999998, 1.39, 1.5, 0.39999998, 0.75, 1.5, -0.39999998, 0.75, 1.5, -0.39999998, 1.39, 1.5, 0.39999998, 1.39, 1.5, -0.39999998, -0.75, 1.5, -0.39999998, 0.75, 1.5, 0.39999998, 0.75, 1.5, -0.39999998, -0.75, 1.5, 0.39999998, 0.75, 1.5, 0.39999998, -0.75, -1.5, -0.39999998, 0.75, -1.5, 0.39999998, -0.75, -1.5, 0.39999998, 0.75, -1.5, -0.39999998, 0.75, -1.5, -0.39999998, -0.75, -1.5, 0.39999998, -0.75, -1.5, -0.39999998, 0.75, 1, 0.39999998, 0.75, 1, -0.39999998, 0.75, -1.5, -0.39999998, 0.75, -1.5, 0.39999998, 0.75, 1, 0.39999998, 0.75, 1, -0.39999998, 1.39, 1.5, 0.39999998, 1.39, 1.5, -0.39999998, 1.39, 1, -0.39999998, 1.39, 1, 0.39999998, 1.39, 1.5, 0.39999998, 1.39, 1, 0.39999998, 0.75, 1, -0.39999998, 1.39, 1, -0.39999998, 0.75, 1, 0.39999998, 0.75, 1, 0.39999998, 1.39, 1, -0.39999998, 1.39, 1, -0.5, -0.75, -1.5, -0.5, 0.75, 1, -0.5, 0.75, 1, -0.5, -0.75, -1.5, -0.5, -0.75, -1.5, -0.5, 0.75, 1.5, -0.5, -0.75, 1, -0.5, -0.75, 1, -0.5, 0.75, 1.5, -0.5, -0.75, 1, -0.5, 0.75, 1.5, -0.5, 0.75, 1, -0.5, 0.75, 1.5, -0.5, 1.39, 1.5, -0.5, 0.75, 1, -0.5, 0.75, 1, -0.5, 1.39, 1.5, -0.5, 1.39, 1, -0.39999998, 0.75, -1.5, -0.5, 0.75, -1.5, -0.39999998, 0.75, 1, -0.39999998, 0.75, 1, -0.5, 0.75, -1.5, -0.5, 0.75, 1, 0.39999998, -0.75, -1.5, 0.5, -0.75, -1.5, 0.39999998, -0.75, 1, 0.39999998, -0.75, 1, 0.5, -0.75, -1.5, 0.5, -0.75, 1.5, 0.39999998, -0.75, 1, 0.5, -0.75, 1, 0.39999998, -0.75, 1.5, 0.39999998, -0.75, 1.5, 0.5, -0.75, 1, 0.5, -0.75, -1.5, 0.39999998, -0.75, -1.5, 0.5, 0.75, -1.5, 0.39999998, 0.75, -1.5, 0.39999998, -0.75, -1.5, 0.5, -0.75, -1.5, 0.5, 0.75, 1.5, -0.39999998, 0.75, 1.5, -0.5, 1.39, 1.5, -0.39999998, 1.39, 1.5, -0.39999998, 0.75, 1.5, -0.5, 0.75, 1.5, -0.5, 1.39, 1.5, -0.39999998, -0.75, 1.5, -0.5, 0.75, 1.5, -0.39999998, 0.75, 1.5, -0.39999998, -0.75, 1.5, -0.5, -0.75, 1.5, -0.5, 0.75, 1, 0.39999998, 0.75, 1, 0.5, 1.39, 1, 0.39999998, 1.39, 1, 0.39999998, 0.75, 1, 0.5, 0.75, 1, 0.5, 1.39, 1, 0.5, 0.75, -1.5, 0.5, -0.75, 1, 0.5, -0.75, 1, 0.5, 0.75, -1.5, 0.5, 0.75, -1.5, 0.5, -0.75, 1.5, 0.5, 0.75, 1, 0.5, 0.75, 1, 0.5, -0.75, 1.5, 0.5, 0.75, 1, 0.5, -0.75, 1.5, 0.5, -0.75, 1.5, 0.5, 0.75, 1, 0.5, 1.39, 1, 0.5, 0.75, 1.5, 0.5, 0.75, 1.5, 0.5, 1.39, 1, 0.5, 1.39, 1.5, 0.39999998, 1.39, 1.5, 0.5, 0.75, 1.5, 0.39999998, 0.75, 1.5, 0.39999998, 1.39, 1.5, 0.5, 1.39, 1.5, 0.5, 0.75, 1.5, 0.39999998, 0.75, 1.5, 0.5, 0.75, 1.5, 0.5, -0.75, 1.5, 0.39999998, 0.75, 1.5, 0.5, -0.75, 1.5, 0.39999998, -0.75, -1.5, 0.39999998, 0.75, 1, 0.5, 0.75, 1, 0.39999998, 0.75, -1.5, 0.39999998, 0.75, -1.5, 0.5, 0.75, 1, 0.5, 0.75, 1, 0.39999998, 1.39, 1.5, 0.5, 1.39, 1.5, 0.39999998, 1.39, 1, 0.39999998, 1.39, 1, 0.5, 1.39, 1.5, 0.5, 1.39, 1, -0.39999998, -0.75, 1.5, -0.5, -0.75, 1.5, -0.39999998, -0.75, 1, -0.39999998, -0.75, 1, -0.5, -0.75, 1.5, -0.5, -0.75, -1.5, -0.39999998, -0.75, 1, -0.5, -0.75, 1, -0.39999998, -0.75, -1.5, -0.39999998, -0.75, -1.5, -0.5, -0.75, 1, -0.5, -0.75, 1.5, -0.39999998, 1.39, 1, -0.5, 1.39, 1, -0.39999998, 1.39, 1.5, -0.39999998, 1.39, 1.5, -0.5, 1.39, 1, -0.5, 1.39, 1, -0.39999998, 1.39, 1, -0.5, 0.75, 1, -0.39999998, 0.75, 1, -0.39999998, 1.39, 1, -0.5, 1.39, 1, -0.5, 0.75, -1.5, -0.39999998, 0.75, -1.5, -0.5, -0.75, -1.5, -0.39999998, -0.75, -1.5, -0.39999998, 0.75, -1.5, -0.5, 0.75, -1.5, -0.5, -0.75)
 
-[node name="CeilingSmallPillar3" type="CSGBox3D" parent="arcades_Ceiling" unique_id=1412024515]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.115, -0.125, -0.25)
-size = Vector3(0.3, 0.75, 5.5)
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_f22sl"]
+data = PackedVector3Array(-5, -0.25, 4.9997997, -5, 0.25, -5.0002, -5, 0.25, 4.9997997, -5, -0.25, 4.9997997, -5, -0.25, -5.0002, -5, 0.25, -5.0002, 5.0997996, -0.25, -5.0002, 4.9999, -0.25, -5.1, 4.9999, -0.25, -5.0002, 5.0997996, -0.25, -5.0002, 5.0997996, -0.25, -5.1, 4.9999, -0.25, -5.1, 4.9999, -0.25, -5.0002, 4.9999, -0.25, -5.1, -5, -0.25, -5.1, 4.9999, -0.25, -5.0002, -5, -0.25, -5.1, -5, -0.25, -5.0002, 4.9999, -0.25, 4.9997997, 5.0997996, -0.25, -5.0002, 4.9999, -0.25, -5.0002, 4.9999, -0.25, 4.9997997, 5.0997996, -0.25, 4.9997997, 5.0997996, -0.25, -5.0002, 15.099999, -0.25, -4.1001997, 15.099999, 0.25, 1.9998, 15.099999, 0.25, -4.1001997, 15.099999, -0.25, -4.1001997, 15.099999, -0.25, 1.9998, 15.099999, 0.25, 1.9998, 4.9999, 0.25, 4.9997997, 5.0997996, -0.25, 4.9997997, 4.9999, -0.25, 4.9997997, 4.9999, 0.25, 4.9997997, 5.0997996, 0.25, 4.9997997, 5.0997996, -0.25, 4.9997997, 4.9999, 0.25, 4.9997997, 4.9999, -0.25, 4.9997997, -5, -0.25, 4.9997997, 4.9999, 0.25, 4.9997997, -5, -0.25, 4.9997997, -5, 0.25, 4.9997997, 15.099999, 0.25, 1.9998, 5.0997996, -0.25, 1.9998, 5.0997996, 0.25, 1.9998, 15.099999, 0.25, 1.9998, 15.099999, -0.25, 1.9998, 5.0997996, -0.25, 1.9998, 0.9001, -0.25, 9.999599, -3.8997998, 0.25, 10.000299, 0.9001, 0.25, 9.999599, 0.9001, -0.25, 9.999599, -3.8997998, -0.25, 10.000299, -3.8997998, 0.25, 10.000299, 0.89949995, -0.25, 4.9997997, 0.9001, 0.25, 9.999599, 0.89949995, 0.25, 4.9997997, 0.89949995, -0.25, 4.9997997, 0.9001, -0.25, 9.999599, 0.9001, 0.25, 9.999599, -3.8997998, 0.25, 10.000299, -3.9008, -0.25, 4.9997997, -3.9004998, 0.25, 4.9997997, -3.8997998, 0.25, 10.000299, -3.8997998, -0.25, 10.000299, -3.9008, -0.25, 4.9997997, -5, -0.25, -5.0002, 4.9999, -0.25, 4.9997997, 4.9999, -0.25, -5.0002, -5, -0.25, -5.0002, -5, -0.25, 4.9997997, 4.9999, -0.25, 4.9997997, 0.89949995, -0.25, 4.9997997, -3.8997998, -0.25, 10.000299, 0.9001, -0.25, 9.999599, 0.89949995, -0.25, 4.9997997, -3.9008, -0.25, 4.9997997, -3.8997998, -0.25, 10.000299, 15.099999, -0.25, -4.1001997, 5.0997996, -0.25, 1.9998, 15.099999, -0.25, 1.9998, 15.099999, -0.25, -4.1001997, 5.0997996, -0.25, -4.1001997, 5.0997996, -0.25, 1.9998, 5.0997996, 0.25, -4.1001, 15.099999, -0.25, -4.1001, 15.099999, 0.25, -4.1001, 5.0997996, 0.25, -4.1001, 5.0997996, -0.25, -4.1001, 15.099999, -0.25, -4.1001, 5.0997996, -0.25, -5.0000997, 5.0997996, 0.25, 5, 5.0997996, 0.25, -5.0000997, 5.0997996, -0.25, -5.0000997, 5.0997996, -0.25, 5, 5.0997996, 0.25, 5, 5.0997996, 0.25, -5.0000997, 5.0997996, -0.25, -5.1, 5.0997996, -0.25, -5.0000997, 5.0997996, 0.25, -5.0000997, 5.0997996, 0.25, -5.1, 5.0997996, -0.25, -5.1, 4.9999, 0.25, -5.0000997, 5.0997996, 0.25, 5, 4.9999, 0.25, 5, 4.9999, 0.25, -5.0000997, 5.0997996, 0.25, -5.0000997, 5.0997996, 0.25, 5, 4.9999, 0.25, -5.0000997, 5.0997996, 0.25, -5.1, 5.0997996, 0.25, -5.0000997, 4.9999, 0.25, -5.0000997, 4.9999, 0.25, -5.1, 5.0997996, 0.25, -5.1, -5, 0.25, -5.0000997, 4.9999, 0.25, -5.1, 4.9999, 0.25, -5.0000997, -5, 0.25, -5.0000997, -5, 0.25, -5.1, 4.9999, 0.25, -5.1, -5, 0.25, -5.1, 4.9999, -0.25, -5.1, 4.9999, 0.25, -5.1, -5, 0.25, -5.1, -5, -0.25, -5.1, 4.9999, -0.25, -5.1, 4.9999, -0.25, -5.1, 5.0997996, 0.25, -5.1, 4.9999, 0.25, -5.1, 4.9999, -0.25, -5.1, 5.0997996, -0.25, -5.1, 5.0997996, 0.25, -5.1, -5, -0.25, -5.0000997, -5, 0.25, -5.1, -5, 0.25, -5.0000997, -5, -0.25, -5.0000997, -5, -0.25, -5.1, -5, 0.25, -5.1, 15.099999, 0.25, -4.1, 5.1, 0.25, 2, 5.1, 0.25, -4.1, 15.099999, 0.25, -4.1, 15.099999, 0.25, 2, 5.1, 0.25, 2, 0.89959997, 0.25, 4.9999, -3.8997998, 0.25, 10.000299, -3.9004, 0.25, 4.9999, 0.89959997, 0.25, 4.9999, 0.90019995, 0.25, 9.999599, -3.8997998, 0.25, 10.000299, -5, 0.25, -5, 5, 0.25, 4.9999, -5, 0.25, 4.9999, -5, 0.25, -5, 5, 0.25, -5, 5, 0.25, 4.9999)
 
-[node name="CeilingSmallPillar4" type="CSGBox3D" parent="arcades_Ceiling" unique_id=1169723501]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, -0.125, -0.25)
-size = Vector3(0.3, 0.75, 5.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_x86di"]
+size = Vector3(10.009091, 1, 10)
 
-[node name="CeilingSmallPillar5" type="CSGBox3D" parent="arcades_Ceiling" unique_id=498895069]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, -0.125, -0.25)
-size = Vector3(0.3, 0.75, 5.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_lyaog"]
+size = Vector3(10, 4.06258, 0.20000982)
 
-[node name="CeilingSmallPillar6" type="CSGBox3D" parent="arcades_Ceiling" unique_id=1717767338]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.87, -0.125, -0.25)
-size = Vector3(0.3, 0.75, 5.5)
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_18otj"]
+data = PackedVector3Array(-5, -2.0626, -0.099999994, -5, 2, 0.099999994, -5, -2.0626, 0.099999994, -5, 2, 0.099999994, -5, -2.0626, -0.099999994, -5, -0.553, -0.099999994, -5, 2, 0.099999994, -5, -0.553, -0.099999994, -5, 2, -0.099999994, 4.6451, -0.033099998, -0.099999994, 5, -0.553, -0.099999994, 5, 2, -0.099999994, 4.6451, -0.033099998, -0.099999994, 4.6451, -0.553, -0.099999994, 5, -0.553, -0.099999994, 5, 2, -0.099999994, 4.5889, 0.30859998, -0.099999994, 4.6451, -0.033099998, -0.099999994, 5, 2, -0.099999994, 4.424, 0.627, -0.099999994, 4.5889, 0.30859998, -0.099999994, 5, 2, -0.099999994, 4.1618, 0.90029997, -0.099999994, 4.424, 0.627, -0.099999994, 5, 2, -0.099999994, 3.82, 1.1101, -0.099999994, 4.1618, 0.90029997, -0.099999994, 5, 2, -0.099999994, 3.4220998, 1.242, -0.099999994, 3.82, 1.1101, -0.099999994, 5, 2, -0.099999994, 2.9951, 1.287, -0.099999994, 3.4220998, 1.242, -0.099999994, -5, 2, -0.099999994, 2.9951, 1.287, -0.099999994, 5, 2, -0.099999994, -5, 2, -0.099999994, 2.5679998, 1.242, -0.099999994, 2.9951, 1.287, -0.099999994, -5, 2, -0.099999994, -5, -0.553, -0.099999994, -2.6001, -0.553, -0.099999994, -5, 2, -0.099999994, -2.6001, -0.553, -0.099999994, -2.6001, 0.59999996, -0.099999994, 2.5679998, 1.242, -0.099999994, -5, 2, -0.099999994, -2.6001, 0.59999996, -0.099999994, 2.5679998, 1.242, -0.099999994, -2.6001, 0.59999996, -0.099999994, -0.39999998, 0.59999996, -0.099999994, -0.39999998, 0.59999996, -0.099999994, 2.1701, 1.1101, -0.099999994, 2.5679998, 1.242, -0.099999994, -0.39999998, 0.59999996, -0.099999994, 1.8283999, 0.90029997, -0.099999994, 2.1701, 1.1101, -0.099999994, -0.39999998, 0.59999996, -0.099999994, 1.5661, 0.627, -0.099999994, 1.8283999, 0.90029997, -0.099999994, -0.39999998, 0.59999996, -0.099999994, 1.4013, 0.30859998, -0.099999994, 1.5661, 0.627, -0.099999994, -0.39999998, 0.59999996, -0.099999994, 1.3452, -0.033099998, -0.099999994, 1.4013, 0.30859998, -0.099999994, -0.39999998, 0.59999996, -0.099999994, 1.3452, -0.553, -0.099999994, 1.3452, -0.033099998, -0.099999994, -0.39999998, 0.59999996, -0.099999994, -0.39999998, -0.553, -0.099999994, 1.3452, -0.553, -0.099999994, -2.6001, 0.59999996, 0.099999994, -5, -2.0626, 0.099999994, -5, 2, 0.099999994, -2.6001, 0.59999996, 0.099999994, -2.6001, -2.0626, 0.099999994, -5, -2.0626, 0.099999994, -5, 2, 0.099999994, -0.39999998, 0.59999996, 0.099999994, -2.6001, 0.59999996, 0.099999994, -0.39999998, 0.59999996, 0.099999994, 1.3452, -2.0626, 0.099999994, -0.39999998, -2.0626, 0.099999994, -0.39999998, 0.59999996, 0.099999994, 1.3452, -0.033099998, 0.099999994, 1.3452, -2.0626, 0.099999994, -0.39999998, 0.59999996, 0.099999994, 1.4013, 0.30859998, 0.099999994, 1.3452, -0.033099998, 0.099999994, -0.39999998, 0.59999996, 0.099999994, 1.5661, 0.627, 0.099999994, 1.4013, 0.30859998, 0.099999994, -0.39999998, 0.59999996, 0.099999994, 1.8283999, 0.90029997, 0.099999994, 1.5661, 0.627, 0.099999994, -0.39999998, 0.59999996, 0.099999994, 2.1701, 1.1101, 0.099999994, 1.8283999, 0.90029997, 0.099999994, -0.39999998, 0.59999996, 0.099999994, 2.5679998, 1.242, 0.099999994, 2.1701, 1.1101, 0.099999994, 2.5679998, 1.242, 0.099999994, -0.39999998, 0.59999996, 0.099999994, -5, 2, 0.099999994, 2.5679998, 1.242, 0.099999994, -5, 2, 0.099999994, 2.9951, 1.287, 0.099999994, -5, 2, 0.099999994, 5, 2, 0.099999994, 2.9951, 1.287, 0.099999994, 5, 2, 0.099999994, 3.4220998, 1.242, 0.099999994, 2.9951, 1.287, 0.099999994, 5, 2, 0.099999994, 3.82, 1.1101, 0.099999994, 3.4220998, 1.242, 0.099999994, 5, 2, 0.099999994, 4.1618, 0.90029997, 0.099999994, 3.82, 1.1101, 0.099999994, 5, 2, 0.099999994, 4.424, 0.627, 0.099999994, 4.1618, 0.90029997, 0.099999994, 5, 2, 0.099999994, 4.5889, 0.30859998, 0.099999994, 4.424, 0.627, 0.099999994, 5, 2, 0.099999994, 4.6451, -0.033099998, 0.099999994, 4.5889, 0.30859998, 0.099999994, 5, 2, 0.099999994, 4.6451, -2.0626, 0.099999994, 4.6451, -0.033099998, 0.099999994, 5, 2, 0.099999994, 5, -2.0626, 0.099999994, 4.6451, -2.0626, 0.099999994, -0.39999998, -2.0626, -0.099999994, -0.5708, -2.0626, 0.099999994, -0.39999998, -2.0626, 0.099999994, -0.39999998, -2.0626, -0.099999994, -0.5708, -2.0626, -0.099999994, -0.5708, -2.0626, 0.099999994, 1.3452, -2.0626, 0.099999994, -0.39999998, -2.0626, -0.099999994, -0.39999998, -2.0626, 0.099999994, 1.3452, -2.0626, 0.099999994, 1.3452, -2.0626, -0.099999994, -0.39999998, -2.0626, -0.099999994, 1.3452, -2.0626, 0.099999994, 1.5451, -2.0626, -0.099999994, 1.3452, -2.0626, -0.099999994, 1.3452, -2.0626, 0.099999994, 1.5451, -2.0626, 0.099999994, 1.5451, -2.0626, -0.099999994, 5, -2.0626, 0.099999994, 4.6451, -2.0626, -0.099999994, 4.6451, -2.0626, 0.099999994, 5, -2.0626, 0.099999994, 5, -2.0626, -0.099999994, 4.6451, -2.0626, -0.099999994, 4.6451, -2.0626, -0.099999994, 4.4449997, -2.0626, 0.099999994, 4.6451, -2.0626, 0.099999994, 4.6451, -2.0626, -0.099999994, 4.4449997, -2.0626, -0.099999994, 4.4449997, -2.0626, 0.099999994, -2.6001, -2.0626, 0.099999994, -5, -2.0626, -0.099999994, -5, -2.0626, 0.099999994, -2.6001, -2.0626, 0.099999994, -2.6001, -2.0626, -0.099999994, -5, -2.0626, -0.099999994, -2.6001, -2.0626, 0.099999994, -2.4292998, -2.0626, -0.099999994, -2.6001, -2.0626, -0.099999994, -2.6001, -2.0626, 0.099999994, -2.4292998, -2.0626, 0.099999994, -2.4292998, -2.0626, -0.099999994, 5, -2.0626, 0.099999994, 5, -0.553, -0.099999994, 5, -2.0626, -0.099999994, 5, -0.553, -0.099999994, 5, -2.0626, 0.099999994, 5, 2, 0.099999994, 5, -0.553, -0.099999994, 5, 2, 0.099999994, 5, 2, -0.099999994, 5, 2, 0.099999994, -5, 2, -0.099999994, 5, 2, -0.099999994, 5, 2, 0.099999994, -5, 2, 0.099999994, -5, 2, -0.099999994, -0.39999998, -2.0626, 0.099999994, -0.5707, 0.45859998, 0.099999994, -0.39999998, 0.59999996, 0.099999994, -0.39999998, -2.0626, 0.099999994, -0.5707, -2.0626, 0.099999994, -0.5707, 0.45859998, 0.099999994, -0.39999998, 0.59999996, 0.099999994, -0.5707, 0.45859998, 0.099999994, -2.4292998, 0.45859998, 0.099999994, -0.39999998, 0.59999996, 0.099999994, -2.4292998, 0.45859998, 0.099999994, -2.6, 0.59999996, 0.099999994, -2.6, 0.59999996, 0.099999994, -2.4292998, 0.45859998, 0.099999994, -2.4292998, -2.0626, 0.099999994, -2.6, 0.59999996, 0.099999994, -2.4292998, -2.0626, 0.099999994, -2.6, -2.0626, 0.099999994, -0.5707, 0.45859998, 0.099999994, -0.5707, -2.0626, -0.099999994, -0.5707, 0.45859998, -0.099999994, -0.5707, 0.45859998, 0.099999994, -0.5707, -2.0626, 0.099999994, -0.5707, -2.0626, -0.099999994, -0.5707, 0.45859998, 0.099999994, -2.4292998, 0.45859998, -0.099999994, -2.4292998, 0.45859998, 0.099999994, -0.5707, 0.45859998, 0.099999994, -0.5707, 0.45859998, -0.099999994, -2.4292998, 0.45859998, -0.099999994, -2.4292998, 0.45859998, 0.099999994, -2.4292998, -2.0626, -0.099999994, -2.4292998, -2.0626, 0.099999994, -2.4292998, 0.45859998, 0.099999994, -2.4292998, 0.45859998, -0.099999994, -2.4292998, -2.0626, -0.099999994, -0.39999998, -0.553, -0.099999994, -0.5707, -2.0626, -0.099999994, -0.39999998, -2.0626, -0.099999994, -0.39999998, -0.553, -0.099999994, -0.39999998, 0.59999996, -0.099999994, -0.5707, -2.0626, -0.099999994, -0.5707, -2.0626, -0.099999994, -0.39999998, 0.59999996, -0.099999994, -0.5707, 0.45859998, -0.099999994, -2.6, 0.59999996, -0.099999994, -0.5707, 0.45859998, -0.099999994, -0.39999998, 0.59999996, -0.099999994, -2.6, 0.59999996, -0.099999994, -2.4292998, 0.45859998, -0.099999994, -0.5707, 0.45859998, -0.099999994, -2.6, -0.553, -0.099999994, -2.4292998, 0.45859998, -0.099999994, -2.6, 0.59999996, -0.099999994, -2.6, -0.553, -0.099999994, -2.6, -2.0626, -0.099999994, -2.4292998, 0.45859998, -0.099999994, -2.4292998, 0.45859998, -0.099999994, -2.6, -2.0626, -0.099999994, -2.4292998, -2.0626, -0.099999994, 4.4241, 0.627, -0.099999994, 4.3991, 0.2456, -0.099999994, 4.5889, 0.30859998, -0.099999994, 4.4241, 0.627, -0.099999994, 4.2615, 0.5106, -0.099999994, 4.3991, 0.2456, -0.099999994, 4.5889, 0.30859998, -0.099999994, 4.3991, 0.2456, -0.099999994, 4.4458, -0.0493, -0.099999994, 4.1619, 0.90029997, -0.099999994, 4.2615, 0.5106, -0.099999994, 4.4241, 0.627, -0.099999994, 4.1619, 0.90029997, -0.099999994, 4.0364, 0.74469995, -0.099999994, 4.2615, 0.5106, -0.099999994, 3.8200998, 1.1101, -0.099999994, 4.0364, 0.74469995, -0.099999994, 4.1619, 0.90029997, -0.099999994, 3.8200998, 1.1101, -0.099999994, 3.7357998, 0.9288, -0.099999994, 4.0364, 0.74469995, -0.099999994, 3.4222, 1.242, -0.099999994, 3.7357998, 0.9288, -0.099999994, 3.8200998, 1.1101, -0.099999994, 3.4222, 1.242, -0.099999994, 3.3799999, 1.0465, -0.099999994, 3.7357998, 0.9288, -0.099999994, 2.9951, 1.287, -0.099999994, 3.3799999, 1.0465, -0.099999994, 3.4222, 1.242, -0.099999994, 2.9951, 1.287, -0.099999994, 2.9951, 1.087, -0.099999994, 3.3799999, 1.0465, -0.099999994, 2.5681, 1.242, -0.099999994, 2.9951, 1.087, -0.099999994, 2.9951, 1.287, -0.099999994, 2.5681, 1.242, -0.099999994, 2.6102998, 1.0465, -0.099999994, 2.9951, 1.087, -0.099999994, 2.1701, 1.1101, -0.099999994, 2.6102998, 1.0465, -0.099999994, 2.5681, 1.242, -0.099999994, 2.1701, 1.1101, -0.099999994, 2.2545, 0.9288, -0.099999994, 2.6102998, 1.0465, -0.099999994, 1.8283999, 0.90029997, -0.099999994, 2.2545, 0.9288, -0.099999994, 2.1701, 1.1101, -0.099999994, 1.8283999, 0.90029997, -0.099999994, 1.9539, 0.74469995, -0.099999994, 2.2545, 0.9288, -0.099999994, 1.5662, 0.627, -0.099999994, 1.9539, 0.74469995, -0.099999994, 1.8283999, 0.90029997, -0.099999994, 1.5662, 0.627, -0.099999994, 1.7287999, 0.5106, -0.099999994, 1.9539, 0.74469995, -0.099999994, 1.4014, 0.30859998, -0.099999994, 1.7287999, 0.5106, -0.099999994, 1.5662, 0.627, -0.099999994, 1.4014, 0.30859998, -0.099999994, 1.5912, 0.2456, -0.099999994, 1.7287999, 0.5106, -0.099999994, 1.3452, -0.033, -0.099999994, 1.5912, 0.2456, -0.099999994, 1.4014, 0.30859998, -0.099999994, 1.3452, -0.033, -0.099999994, 1.5445, -0.0493, -0.099999994, 1.5912, 0.2456, -0.099999994, 1.3452, -0.5531, -0.099999994, 1.5445, -0.0493, -0.099999994, 1.3452, -0.033, -0.099999994, 1.3452, -0.5531, -0.099999994, 1.3452, -2.0626, -0.099999994, 1.5445, -0.0493, -0.099999994, 1.5445, -0.0493, -0.099999994, 1.3452, -2.0626, -0.099999994, 1.5451, -2.0626, -0.099999994, 1.8283999, 0.90029997, 0.099999994, 1.7287999, 0.5106, 0.099999994, 1.5662, 0.627, 0.099999994, 1.5662, 0.627, 0.099999994, 1.7287999, 0.5106, 0.099999994, 1.5912, 0.2456, 0.099999994, 1.8283999, 0.90029997, 0.099999994, 1.9539, 0.74469995, 0.099999994, 1.7287999, 0.5106, 0.099999994, 1.5662, 0.627, 0.099999994, 1.5912, 0.2456, 0.099999994, 1.4014, 0.30859998, 0.099999994, 2.1701, 1.1101, 0.099999994, 1.9539, 0.74469995, 0.099999994, 1.8283999, 0.90029997, 0.099999994, 1.4014, 0.30859998, 0.099999994, 1.5912, 0.2456, 0.099999994, 1.5445, -0.0493, 0.099999994, 2.1701, 1.1101, 0.099999994, 2.2545, 0.9288, 0.099999994, 1.9539, 0.74469995, 0.099999994, 1.4014, 0.30859998, 0.099999994, 1.5445, -0.0493, 0.099999994, 1.3452, -0.033, 0.099999994, 1.3452, -0.033, 0.099999994, 1.5445, -0.0493, 0.099999994, 1.5451, -2.0626, 0.099999994, 1.3452, -0.033, 0.099999994, 1.5451, -2.0626, 0.099999994, 1.3452, -2.0626, 0.099999994, 2.5681, 1.242, 0.099999994, 2.2545, 0.9288, 0.099999994, 2.1701, 1.1101, 0.099999994, 2.5681, 1.242, 0.099999994, 2.6102998, 1.0465, 0.099999994, 2.2545, 0.9288, 0.099999994, 2.9951, 1.287, 0.099999994, 2.6102998, 1.0465, 0.099999994, 2.5681, 1.242, 0.099999994, 2.9951, 1.287, 0.099999994, 2.9951, 1.087, 0.099999994, 2.6102998, 1.0465, 0.099999994, 3.4222, 1.242, 0.099999994, 2.9951, 1.087, 0.099999994, 2.9951, 1.287, 0.099999994, 3.4222, 1.242, 0.099999994, 3.3799999, 1.0465, 0.099999994, 2.9951, 1.087, 0.099999994, 3.8200998, 1.1101, 0.099999994, 3.3799999, 1.0465, 0.099999994, 3.4222, 1.242, 0.099999994, 3.8200998, 1.1101, 0.099999994, 3.7357998, 0.9288, 0.099999994, 3.3799999, 1.0465, 0.099999994, 4.1619, 0.90029997, 0.099999994, 3.7357998, 0.9288, 0.099999994, 3.8200998, 1.1101, 0.099999994, 4.1619, 0.90029997, 0.099999994, 4.0364, 0.74469995, 0.099999994, 3.7357998, 0.9288, 0.099999994, 4.4241, 0.627, 0.099999994, 4.0364, 0.74469995, 0.099999994, 4.1619, 0.90029997, 0.099999994, 4.4241, 0.627, 0.099999994, 4.2615, 0.5106, 0.099999994, 4.0364, 0.74469995, 0.099999994, 4.5889, 0.30859998, 0.099999994, 4.2615, 0.5106, 0.099999994, 4.4241, 0.627, 0.099999994, 4.5889, 0.30859998, 0.099999994, 4.3991, 0.2456, 0.099999994, 4.2615, 0.5106, 0.099999994, 4.6451, -0.033, 0.099999994, 4.3991, 0.2456, 0.099999994, 4.5889, 0.30859998, 0.099999994, 4.6451, -0.033, 0.099999994, 4.4458, -0.0493, 0.099999994, 4.3991, 0.2456, 0.099999994, 4.6451, -2.0626, 0.099999994, 4.4458, -0.0493, 0.099999994, 4.6451, -0.033, 0.099999994, 4.6451, -2.0626, 0.099999994, 4.4452, -2.0626, 0.099999994, 4.4458, -0.0493, 0.099999994, 4.5889, 0.30859998, -0.099999994, 4.4458, -0.0493, -0.099999994, 4.6451, -0.033, -0.099999994, 4.6451, -2.0626, -0.099999994, 4.6451, -0.033, -0.099999994, 4.4458, -0.0493, -0.099999994, 4.6451, -0.033, -0.099999994, 4.6451, -2.0626, -0.099999994, 4.6452, -0.5531, -0.099999994, 4.6451, -2.0626, -0.099999994, 4.4458, -0.0493, -0.099999994, 4.4452, -2.0626, -0.099999994, 1.5445, -0.0493, 0.099999994, 1.5451, -2.0626, -0.099999994, 1.5451, -2.0626, 0.099999994, 1.5445, -0.0493, 0.099999994, 1.5445, -0.0493, -0.099999994, 1.5451, -2.0626, -0.099999994, 4.4458, -0.0493, 0, 4.4452, -2.0626, -0.099999994, 4.4458, -0.0493, -0.099999994, 4.4458, -0.0493, 0, 4.4458, -0.0493, 0.099999994, 4.4452, -2.0626, -0.099999994, 4.4452, -2.0626, -0.099999994, 4.4458, -0.0493, 0.099999994, 4.4452, -2.0626, 0.099999994, 1.7287999, 0.5106, 0.099999994, 1.5912, 0.2456, -0.099999994, 1.5912, 0.2456, 0.099999994, 1.5912, 0.2456, -0.099999994, 1.5445, -0.0493, 0.099999994, 1.5912, 0.2456, 0.099999994, 1.5912, 0.2456, -0.099999994, 1.5445, -0.0493, -0.099999994, 1.5445, -0.0493, 0.099999994, 1.7287999, 0.5106, 0.099999994, 1.7287999, 0.5106, -0.099999994, 1.5912, 0.2456, -0.099999994, 1.9539, 0.74469995, 0.099999994, 1.7287999, 0.5106, -0.099999994, 1.7287999, 0.5106, 0.099999994, 1.9539, 0.74469995, 0.099999994, 1.9539, 0.74469995, -0.099999994, 1.7287999, 0.5106, -0.099999994, 2.2545, 0.9288, 0.099999994, 1.9539, 0.74469995, -0.099999994, 1.9539, 0.74469995, 0.099999994, 2.2545, 0.9288, 0.099999994, 2.2545, 0.9288, -0.099999994, 1.9539, 0.74469995, -0.099999994, 2.6102998, 1.0465, 0.099999994, 2.2545, 0.9288, -0.099999994, 2.2545, 0.9288, 0.099999994, 2.6102998, 1.0465, 0.099999994, 2.6102998, 1.0465, -0.099999994, 2.2545, 0.9288, -0.099999994, 2.9951, 1.087, 0.099999994, 2.6102998, 1.0465, -0.099999994, 2.6102998, 1.0465, 0.099999994, 2.9951, 1.087, 0.099999994, 2.9951, 1.087, -0.099999994, 2.6102998, 1.0465, -0.099999994, 3.3799999, 1.0465, 0.099999994, 2.9951, 1.087, -0.099999994, 2.9951, 1.087, 0.099999994, 3.3799999, 1.0465, 0.099999994, 3.3799999, 1.0465, -0.099999994, 2.9951, 1.087, -0.099999994, 3.7357998, 0.9288, 0.099999994, 3.3799999, 1.0465, -0.099999994, 3.3799999, 1.0465, 0.099999994, 3.7357998, 0.9288, 0.099999994, 3.7357998, 0.9288, -0.099999994, 3.3799999, 1.0465, -0.099999994, 4.0364, 0.74469995, 0.099999994, 3.7357998, 0.9288, -0.099999994, 3.7357998, 0.9288, 0.099999994, 4.0364, 0.74469995, 0.099999994, 4.0364, 0.74469995, -0.099999994, 3.7357998, 0.9288, -0.099999994, 4.2615, 0.5106, 0.099999994, 4.0364, 0.74469995, -0.099999994, 4.0364, 0.74469995, 0.099999994, 4.2615, 0.5106, 0.099999994, 4.2615, 0.5106, -0.099999994, 4.0364, 0.74469995, -0.099999994, 4.3991, 0.2456, 0.099999994, 4.2615, 0.5106, -0.099999994, 4.2615, 0.5106, 0.099999994, 4.3991, 0.2456, 0.099999994, 4.3991, 0.2456, -0.099999994, 4.2615, 0.5106, -0.099999994, 4.3991, 0.2456, 0.099999994, 4.4458, -0.0493, -0.099999994, 4.3991, 0.2456, -0.099999994, 4.4458, -0.0493, 0, 4.4458, -0.0493, -0.099999994, 4.3991, 0.2456, 0.099999994, 4.4458, -0.0493, 0, 4.3991, 0.2456, 0.099999994, 4.4458, -0.0493, 0.099999994, 4.6451, -0.553, -0.099999994, 5, -2.0626, -0.099999994, 5, -0.553, -0.099999994, 4.6451, -0.553, -0.099999994, 4.6451, -2.0626, -0.099999994, 5, -2.0626, -0.099999994, -0.39999998, -0.553, -0.099999994, 1.3452, -2.0626, -0.099999994, 1.3452, -0.553, -0.099999994, -0.39999998, -0.553, -0.099999994, -0.39999998, -2.0626, -0.099999994, 1.3452, -2.0626, -0.099999994, -5, -0.553, -0.099999994, -2.6001, -2.0626, -0.099999994, -2.6001, -0.553, -0.099999994, -5, -0.553, -0.099999994, -5, -2.0626, -0.099999994, -2.6001, -2.0626, -0.099999994)
 
-[node name="CeilingSmallPillar7" type="CSGBox3D" parent="arcades_Ceiling" unique_id=1056542231]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.865, -0.125, -0.25)
-size = Vector3(0.3, 0.75, 5.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_lia36"]
+size = Vector3(0.20000993, 4.06258, 9.6)
 
-[node name="CeilingSmallPillar8" type="CSGBox3D" parent="arcades_Ceiling" unique_id=1295435486]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.86, -0.125, -0.25)
-size = Vector3(0.3, 0.75, 5.5)
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ngmj2"]
+data = PackedVector3Array(5, 0.1874, -4.7999997, 5, 2.2187, -2.6604, 5, 4.25, -4.7999997, 5, 0.1874, -4.7999997, 5, 0.1874, -2.6594, 5, 2.2187, -2.6604, 5, 4.25, -4.7999997, 5, 2.2187, -2.6604, 5, 2.5611, -2.6049, 5, 4.25, -4.7999997, 5, 2.5611, -2.6049, 5, 2.8795, -2.4401, 5, 4.25, -4.7999997, 5, 2.8795, -2.4401, 5, 3.1529, -2.1777, 5, 4.25, -4.7999997, 5, 3.1529, -2.1777, 5, 3.3625998, -1.8361, 5, 4.25, -4.7999997, 5, 3.3625998, -1.8361, 5, 3.4945, -1.4381, 5, 4.25, 4.7999, 5, 4.25, -4.7999997, 5, 3.4945, -1.4381, 5, 4.25, 4.7999, 5, 3.4945, -1.4381, 5, 3.5395, -1.0110999, 5, 4.25, 4.7999, 5, 3.5395, -1.0110999, 5, 3.4945, -0.584, 5, 4.25, 4.7999, 5, 3.4945, -0.584, 5, 3.3625998, -0.18609999, 5, 4.25, 4.7999, 5, 3.3625998, -0.18609999, 5, 3.1529, 0.1556, 5, 4.25, 4.7999, 5, 3.1529, 0.1556, 5, 2.8795, 0.4179, 5, 4.25, 4.7999, 5, 2.8795, 0.4179, 5, 2.5611, 0.5827, 5, 4.25, 4.7999, 5, 2.5611, 0.5827, 5, 2.2194998, 0.6389, 5, 4.25, 4.7999, 5, 2.2194998, 0.6389, 5, 2.1392999, 0.6407, 5, 2.1392999, 0.6407, 5, 0.1874, 4.7999, 5, 4.25, 4.7999, 5, 2.1392999, 0.6407, 5, 0.1874, 0.6407, 5, 0.1874, 4.7999, 5, 0.1874, -4.7999997, 4.7999997, 0.1874, -2.6594, 5, 0.1874, -2.6594, 5, 0.1874, -4.7999997, 4.7999997, 0.1874, -4.7999997, 4.7999997, 0.1874, -2.6594, 4.7999997, 0.1874, -2.6594, 5.0035, 0.1874, -2.4594, 5, 0.1874, -2.6594, 4.7999997, 0.1874, -2.6594, 4.8034997, 0.1874, -2.4594, 5.0035, 0.1874, -2.4594, 4.7999997, 4.25, -4.7999997, 4.7999997, 2.5611, -2.6049, 4.7999997, 2.2189, -2.6534998, 4.7999997, 4.25, -4.7999997, 4.7999997, 2.8795, -2.4401, 4.7999997, 2.5611, -2.6049, 4.7999997, 2.2189, -2.6534998, 4.7999997, 1.6969999, -2.655, 4.7999997, 1.6969999, -4.7999997, 4.7999997, 2.2189, -2.6534998, 4.7999997, 1.6969999, -4.7999997, 4.7999997, 4.25, -4.7999997, 4.7999997, 4.25, -4.7999997, 4.7999997, 3.1529, -2.1777, 4.7999997, 2.8795, -2.4401, 4.7999997, 4.25, -4.7999997, 4.7999997, 3.3625998, -1.8361, 4.7999997, 3.1529, -2.1777, 4.7999997, 4.25, -4.7999997, 4.7999997, 3.4945, -1.4381, 4.7999997, 3.3625998, -1.8361, 4.7999997, 3.4945, -1.4381, 4.7999997, 4.25, -4.7999997, 4.7999997, 4.25, 4.7999, 4.7999997, 3.4945, -1.4381, 4.7999997, 4.25, 4.7999, 4.7999997, 3.5395, -1.0110999, 4.7999997, 4.25, 4.7999, 4.7999997, 3.4945, -0.584, 4.7999997, 3.5395, -1.0110999, 4.7999997, 4.25, 4.7999, 4.7999997, 3.3625998, -0.18609999, 4.7999997, 3.4945, -0.584, 4.7999997, 4.25, 4.7999, 4.7999997, 3.1529, 0.1556, 4.7999997, 3.3625998, -0.18609999, 4.7999997, 4.25, 4.7999, 4.7999997, 2.8795, 0.4179, 4.7999997, 3.1529, 0.1556, 4.7999997, 4.25, 4.7999, 4.7999997, 2.5611, 0.5827, 4.7999997, 2.8795, 0.4179, 4.7999997, 4.25, 4.7999, 4.7999997, 2.2194998, 0.6389, 4.7999997, 2.5611, 0.5827, 4.7999997, 4.25, 4.7999, 4.7999997, 2.1392999, 0.6407, 4.7999997, 2.2194998, 0.6389, 4.7999997, 1.6969999, 0.6407, 4.7999997, 2.1392999, 0.6407, 4.7999997, 4.25, 4.7999, 4.7999997, 1.6969999, 0.6407, 4.7999997, 4.25, 4.7999, 4.7999997, 1.6969999, 4.7999997, 5, 0.1874, 0.6407, 4.7999997, 0.1874, 4.7999, 5, 0.1874, 4.7999, 5, 0.1874, 0.6407, 4.7999997, 0.1874, 0.6407, 4.7999997, 0.1874, 4.7999, 5, 0.1874, 0.6407, 4.7999997, 0.1874, 0.4407, 4.7999997, 0.1874, 0.6407, 5, 0.1874, 0.6407, 5, 0.1874, 0.4407, 4.7999997, 0.1874, 0.4407, 4.7999997, 1.6969999, 4.7999997, 5, 0.1874, 4.7999, 4.7999997, 0.1874, 4.7999, 5, 0.1874, 4.7999, 4.7999997, 1.6969999, 4.7999997, 4.7999997, 4.25, 4.7999, 5, 0.1874, 4.7999, 4.7999997, 4.25, 4.7999, 5, 4.25, 4.7999, 4.7999997, 1.6969999, -4.7999997, 5, 4.25, -4.7999997, 4.7999997, 4.25, -4.7999997, 5, 4.25, -4.7999997, 4.7999997, 1.6969999, -4.7999997, 4.7999997, 0.1874, -4.7999997, 5, 4.25, -4.7999997, 4.7999997, 0.1874, -4.7999997, 5, 0.1874, -4.7999997, 5, 4.25, 4.7999, 4.7999997, 4.25, -4.7999997, 5, 4.25, -4.7999997, 5, 4.25, 4.7999, 4.7999997, 4.25, 4.7999, 4.7999997, 4.25, -4.7999997, 5, 3.1529, 0.1557, 5, 2.7631, 0.2553, 5, 2.8795, 0.4179, 5, 2.8795, 0.4179, 5, 2.7631, 0.2553, 5, 2.4981, 0.3929, 5, 3.1529, 0.1557, 5, 2.9972, 0.030199999, 5, 2.7631, 0.2553, 5, 2.8795, 0.4179, 5, 2.4981, 0.3929, 5, 2.5611, 0.5828, 5, 3.3625998, -0.18599999, 5, 2.9972, 0.030199999, 5, 3.1529, 0.1557, 5, 2.5611, 0.5828, 5, 2.4981, 0.3929, 5, 2.201, 0.4398, 5, 3.3625998, -0.18599999, 5, 3.1813, -0.2704, 5, 2.9972, 0.030199999, 5, 2.5611, 0.5828, 5, 2.201, 0.4398, 5, 2.2194998, 0.639, 5, 3.4945, -0.584, 5, 3.1813, -0.2704, 5, 3.3625998, -0.18599999, 5, 2.2194998, 0.639, 5, 2.201, 0.4398, 5, 2.1371, 0.4407, 5, 3.4945, -0.584, 5, 3.299, -0.62619996, 5, 3.1813, -0.2704, 5, 2.2194998, 0.639, 5, 2.1371, 0.4407, 5, 2.1392999, 0.6407, 5, 2.1392999, 0.6407, 5, 2.1371, 0.4407, 5, 0.1874, 0.4407, 5, 2.1392999, 0.6407, 5, 0.1874, 0.4407, 5, 0.1874, 0.6407, 5, 3.5395, -1.0110999, 5, 3.299, -0.62619996, 5, 3.4945, -0.584, 5, 3.5395, -1.0110999, 5, 3.3395, -1.0110999, 5, 3.299, -0.62619996, 5, 3.4945, -1.4381, 5, 3.3395, -1.0110999, 5, 3.5395, -1.0110999, 5, 3.4945, -1.4381, 5, 3.299, -1.3959, 5, 3.3395, -1.0110999, 5, 3.3625998, -1.836, 5, 3.299, -1.3959, 5, 3.4945, -1.4381, 5, 3.3625998, -1.836, 5, 3.1813, -1.7516999, 5, 3.299, -1.3959, 5, 3.1529, -2.1778, 5, 3.1813, -1.7516999, 5, 3.3625998, -1.836, 5, 3.1529, -2.1778, 5, 2.9972, -2.0521998, 5, 3.1813, -1.7516999, 5, 2.8795, -2.44, 5, 2.9972, -2.0521998, 5, 3.1529, -2.1778, 5, 2.8795, -2.44, 5, 2.7631, -2.2773, 5, 2.9972, -2.0521998, 4.7999997, 3.1529, -2.1778, 4.7999997, 2.7631, -2.2773, 4.7999997, 2.8795, -2.44, 4.7999997, 3.1529, -2.1778, 4.7999997, 2.9972, -2.0521998, 4.7999997, 2.7631, -2.2773, 4.7999997, 3.3625998, -1.836, 4.7999997, 2.9972, -2.0521998, 4.7999997, 3.1529, -2.1778, 4.7999997, 3.3625998, -1.836, 4.7999997, 3.1813, -1.7516999, 4.7999997, 2.9972, -2.0521998, 4.7999997, 3.4945, -1.4381, 4.7999997, 3.1813, -1.7516999, 4.7999997, 3.3625998, -1.836, 4.7999997, 3.4945, -1.4381, 4.7999997, 3.299, -1.3959, 4.7999997, 3.1813, -1.7516999, 4.7999997, 3.5395, -1.0110999, 4.7999997, 3.299, -1.3959, 4.7999997, 3.4945, -1.4381, 4.7999997, 3.5395, -1.0110999, 4.7999997, 3.3395, -1.0110999, 4.7999997, 3.299, -1.3959, 4.7999997, 3.4945, -0.584, 4.7999997, 3.3395, -1.0110999, 4.7999997, 3.5395, -1.0110999, 4.7999997, 3.4945, -0.584, 4.7999997, 3.299, -0.62619996, 4.7999997, 3.3395, -1.0110999, 4.7999997, 3.3625998, -0.18599999, 4.7999997, 3.299, -0.62619996, 4.7999997, 3.4945, -0.584, 4.7999997, 3.3625998, -0.18599999, 4.7999997, 3.1813, -0.2704, 4.7999997, 3.299, -0.62619996, 4.7999997, 3.1529, 0.1557, 4.7999997, 3.1813, -0.2704, 4.7999997, 3.3625998, -0.18599999, 4.7999997, 3.1529, 0.1557, 4.7999997, 2.9972, 0.030199999, 4.7999997, 3.1813, -0.2704, 4.7999997, 2.8795, 0.4179, 4.7999997, 2.9972, 0.030199999, 4.7999997, 3.1529, 0.1557, 4.7999997, 2.8795, 0.4179, 4.7999997, 2.7631, 0.2553, 4.7999997, 2.9972, 0.030199999, 4.7999997, 2.5611, 0.5828, 4.7999997, 2.7631, 0.2553, 4.7999997, 2.8795, 0.4179, 4.7999997, 2.5611, 0.5828, 4.7999997, 2.4981, 0.3929, 4.7999997, 2.7631, 0.2553, 4.7999997, 2.2194998, 0.639, 4.7999997, 2.4981, 0.3929, 4.7999997, 2.5611, 0.5828, 4.7999997, 2.2194998, 0.639, 4.7999997, 2.201, 0.4398, 4.7999997, 2.4981, 0.3929, 4.7999997, 2.1392999, 0.6407, 4.7999997, 2.201, 0.4398, 4.7999997, 2.2194998, 0.639, 4.7999997, 2.1392999, 0.6407, 4.7999997, 2.1371, 0.4407, 4.7999997, 2.201, 0.4398, 4.7999997, 2.1392999, 0.6407, 4.7999997, 0.1874, 0.4407, 4.7999997, 2.1371, 0.4407, 4.7999997, 2.1392999, 0.6407, 4.7999997, 0.1874, 0.6407, 4.7999997, 0.1874, 0.4407, 4.7999997, 0.1874, 0.6407, 4.7999997, 2.1392999, 0.6407, 4.7999997, 1.6969, 0.6407, 4.7999997, 2.8795, -2.44, 4.8017, 2.4993, -2.4146, 4.7999997, 2.5611, -2.6048, 4.7999997, 2.8795, -2.44, 4.7999997, 2.7631, -2.2773, 4.8017, 2.4993, -2.4146, 5, 0.1874, -2.6592999, 5.0034, 2.2036, -2.461, 5, 2.2187, -2.6604, 5, 0.1874, -2.6592999, 5.0035, 0.1874, -2.4593, 5.0034, 2.2036, -2.461, 5, 2.5611, -2.6048, 5, 2.7631, -2.2773, 5, 2.8795, -2.44, 5, 2.5611, -2.6048, 5.0017, 2.4993, -2.4146, 5, 2.7631, -2.2773, 4.7999997, 2.5611, -2.6048, 4.8034, 2.2036998, -2.4541, 4.7999997, 2.2189, -2.6534998, 4.7999997, 2.5611, -2.6048, 4.8017, 2.4993, -2.4146, 4.8034, 2.2036998, -2.4541, 5, 2.1371, 0.4407, 4.7999997, 0.1874, 0.4407, 5, 0.1874, 0.4407, 5, 2.1371, 0.4407, 4.7999997, 2.1371, 0.4407, 4.7999997, 0.1874, 0.4407, 5.0034, 2.2036, -2.461, 4.8034997, 0.1874, -2.4593, 4.8034, 2.2036998, -2.4541, 5.0034, 2.2036, -2.461, 5.0035, 0.1874, -2.4593, 4.8034997, 0.1874, -2.4593, 4.8034, 2.2036998, -2.4541, 5.0017, 2.4993, -2.4146, 5.0034, 2.2036, -2.461, 4.8034, 2.2036998, -2.4541, 4.8017, 2.4993, -2.4146, 5.0017, 2.4993, -2.4146, 5.0017, 2.4993, -2.4146, 4.8017, 2.4993, -2.4146, 4.7999997, 2.7631, -2.2773, 5.0017, 2.4993, -2.4146, 4.7999997, 2.7631, -2.2773, 5, 2.7631, -2.2773, 5, 2.7631, -2.2773, 4.7999997, 2.7631, -2.2773, 4.7999997, 2.9972, -2.0521998, 5, 2.7631, -2.2773, 4.7999997, 2.9972, -2.0521998, 5, 2.9972, -2.0521998, 5, 2.9972, -2.0521998, 4.7999997, 2.9972, -2.0521998, 4.7999997, 3.1813, -1.7516999, 5, 2.9972, -2.0521998, 4.7999997, 3.1813, -1.7516999, 5, 3.1813, -1.7516999, 5, 3.1813, -1.7516999, 4.7999997, 3.1813, -1.7516999, 4.7999997, 3.299, -1.3959, 5, 3.1813, -1.7516999, 4.7999997, 3.299, -1.3959, 5, 3.299, -1.3959, 5, 3.299, -1.3959, 4.7999997, 3.299, -1.3959, 4.7999997, 3.3395, -1.0110999, 5, 3.299, -1.3959, 4.7999997, 3.3395, -1.0110999, 5, 3.3395, -1.0110999, 5, 3.3395, -1.0110999, 4.7999997, 3.3395, -1.0110999, 4.7999997, 3.299, -0.62619996, 5, 3.3395, -1.0110999, 4.7999997, 3.299, -0.62619996, 5, 3.299, -0.62619996, 5, 3.299, -0.62619996, 4.7999997, 3.299, -0.62619996, 4.7999997, 3.1813, -0.2704, 5, 3.299, -0.62619996, 4.7999997, 3.1813, -0.2704, 5, 3.1813, -0.2704, 5, 3.1813, -0.2704, 4.7999997, 3.1813, -0.2704, 4.7999997, 2.9972, 0.030199999, 5, 3.1813, -0.2704, 4.7999997, 2.9972, 0.030199999, 5, 2.9972, 0.030199999, 5, 2.9972, 0.030199999, 4.7999997, 2.9972, 0.030199999, 4.7999997, 2.7631, 0.2553, 5, 2.9972, 0.030199999, 4.7999997, 2.7631, 0.2553, 5, 2.7631, 0.2553, 5, 2.7631, 0.2553, 4.7999997, 2.7631, 0.2553, 4.7999997, 2.4981, 0.3929, 5, 2.7631, 0.2553, 4.7999997, 2.4981, 0.3929, 5, 2.4981, 0.3929, 4.7999997, 2.4981, 0.3929, 5, 2.201, 0.4398, 5, 2.4981, 0.3929, 4.7999997, 2.4981, 0.3929, 4.7999997, 2.201, 0.4398, 5, 2.201, 0.4398, 5, 2.201, 0.4398, 4.7999997, 2.201, 0.4398, 4.7999997, 2.1371, 0.4407, 5, 2.201, 0.4398, 4.7999997, 2.1371, 0.4407, 5, 2.1371, 0.4407, 5, 2.2187, -2.6604, 5.0017, 2.4993, -2.4146, 5, 2.5611, -2.6048, 5, 2.2187, -2.6604, 5.0034, 2.2036, -2.461, 5.0017, 2.4993, -2.4146, 4.7999997, 2.2189, -2.6534998, 4.7999997, 0.1874, -2.6592999, 4.7999997, 1.6969, -2.655, 4.7999997, 0.1874, -2.6592999, 4.7999997, 2.2189, -2.6534998, 4.8034, 2.2036998, -2.4541, 4.7999997, 0.1874, -2.6592999, 4.8034, 2.2036998, -2.4541, 4.8034997, 0.1874, -2.4593, 4.7999997, 0.1874, 4.7999, 4.7999997, 1.6969999, 0.6407, 4.7999997, 1.6969999, 4.7999997, 4.7999997, 0.1874, 4.7999, 4.7999997, 0.1874, 0.6407, 4.7999997, 1.6969999, 0.6407, 4.7999997, 1.6969999, -2.655, 4.7999997, 0.1874, -4.7999997, 4.7999997, 1.6969999, -4.7999997, 4.7999997, 1.6969999, -2.655, 4.7999997, 0.1874, -2.6594, 4.7999997, 0.1874, -4.7999997)
 
-[node name="CeilingSmallPillar9" type="CSGBox3D" parent="arcades_Ceiling" unique_id=984901814]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.855, -0.125, -0.25)
-size = Vector3(0.3, 0.75, 5.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_oqwyg"]
+size = Vector3(5, 1.5, 4.8)
 
-[node name="CeilingSmallPillar10" type="CSGBox3D" parent="arcades_Ceiling" unique_id=135880827]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8500004, -0.125, -0.25)
-size = Vector3(0.3, 0.75, 5.5)
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_bfcdw"]
+data = PackedVector3Array(-2.5, -0.25, 0.5, -2.5, 0, -0.5, -2.5, 0, 0.5, -2.5, -0.25, 0.5, -2.5, -0.25, -0.5, -2.5, 0, -0.5, -2.5, 1, 0.5, -2.5, 1.5, -0.5, -2.5, 1.5, 0.5, -2.5, 1, 0.5, -2.5, 1, -0.5, -2.5, 1.5, -0.5, 2.5, 0, -0.5, -2.5, -0.25, -0.5, 2.5, -0.25, -0.5, 2.5, 0, -0.5, -2.5, 0, -0.5, -2.5, -0.25, -0.5, 2.5, 1.5, 0.5, -2.5, 1.5, -0.5, 2.5, 1.5, -0.5, 2.5, 1.5, 0.5, -2.5, 1.5, 0.5, -2.5, 1.5, -0.5, 2.5, -1.5, 0.5, -2.5, -1.25, 0.5, 2.5, -1.25, 0.5, 2.5, -1.5, 0.5, -2.5, -1.5, 0.5, -2.5, -1.25, 0.5, 2.5, -0.25, 0.5, -2.5, 0, 0.5, 2.5, 0, 0.5, 2.5, -0.25, 0.5, -2.5, -0.25, 0.5, -2.5, 0, 0.5, 2.5, 1.5, -0.5, -2.5, 1, -0.5, 2.5, 1, -0.5, 2.5, 1.5, -0.5, -2.5, 1.5, -0.5, -2.5, 1, -0.5, 2.5, -1.25, 0.5, 2.5, -1.5, -0.5, 2.5, -1.5, 0.5, 2.5, -1.25, 0.5, 2.5, -1.25, -0.5, 2.5, -1.5, -0.5, 2.5, 1, 0.5, -2.5, 1.5, 0.5, 2.5, 1.5, 0.5, 2.5, 1, 0.5, -2.5, 1, 0.5, -2.5, 1.5, 0.5, -2.5, -1.25, 0.5, 2.5, -1.25, -0.5, 2.5, -1.25, 0.5, -2.5, -1.25, 0.5, -2.5, -1.25, -0.5, 2.5, -1.25, -0.5, 2.5, -0.25, 0.5, 2.5, 0, -0.5, 2.5, -0.25, -0.5, 2.5, -0.25, 0.5, 2.5, 0, 0.5, 2.5, 0, -0.5, 2.5, 1.5, 0.5, 2.5, 1, -0.5, 2.5, 1, 0.5, 2.5, 1.5, 0.5, 2.5, 1.5, -0.5, 2.5, 1, -0.5, 2.5, -1.25, -0.5, -2.5, -1.5, -0.5, 2.5, -1.5, -0.5, 2.5, -1.25, -0.5, -2.5, -1.25, -0.5, -2.5, -1.5, -0.5, -2.5, -0.25, -0.5, 2.5, -0.25, 0.5, 2.5, -0.25, -0.5, -2.5, -0.25, -0.5, -2.5, -0.25, 0.5, 2.5, -0.25, 0.5, -2.5, 0, 0.5, 2.5, 0, -0.5, 2.5, 0, 0.5, -2.5, 0, 0.5, -2.5, 0, -0.5, 2.5, 0, -0.5, -2.5, 1, -0.5, 2.5, 1, 0.5, 2.5, 1, -0.5, -2.5, 1, -0.5, -2.5, 1, 0.5, 2.5, 1, 0.5, -2.5, -1.5, 0.5, -2.5, -1.25, -0.5, -2.5, -1.25, 0.5, -2.5, -1.5, 0.5, -2.5, -1.5, -0.5, -2.5, -1.25, -0.5, 2.5, -1.5, -0.5, -2.5, -1.5, 0.5, 2.5, -1.5, 0.5, 2.5, -1.5, -0.5, -2.5, -1.5, -0.5, -2.5, -1.5, 0.5)
 
-[node name="Floor" type="CSGCombiner3D" parent="." unique_id=1427162004]
-use_collision = true
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4b7wh"]
+data = PackedVector3Array(-2.5, -0.25, 0.5, -2.5, 0, -0.5, -2.5, 0, 0.5, -2.5, -0.25, 0.5, -2.5, -0.25, -0.5, -2.5, 0, -0.5, -2.5, 1, 0.5, -2.5, 1.5, -0.5, -2.5, 1.5, 0.5, -2.5, 1, 0.5, -2.5, 1, -0.5, -2.5, 1.5, -0.5, 2.5, 0, -0.5, -2.5, -0.25, -0.5, 2.5, -0.25, -0.5, 2.5, 0, -0.5, -2.5, 0, -0.5, -2.5, -0.25, -0.5, 2.5, 1.5, 0.5, -2.5, 1.5, -0.5, 2.5, 1.5, -0.5, 2.5, 1.5, 0.5, -2.5, 1.5, 0.5, -2.5, 1.5, -0.5, 2.5, -1.5, 0.5, -2.5, -1.25, 0.5, 2.5, -1.25, 0.5, 2.5, -1.5, 0.5, -2.5, -1.5, 0.5, -2.5, -1.25, 0.5, 2.5, -0.25, 0.5, -2.5, 0, 0.5, 2.5, 0, 0.5, 2.5, -0.25, 0.5, -2.5, -0.25, 0.5, -2.5, 0, 0.5, 2.5, 1.5, -0.5, -2.5, 1, -0.5, 2.5, 1, -0.5, 2.5, 1.5, -0.5, -2.5, 1.5, -0.5, -2.5, 1, -0.5, 2.5, -1.25, 0.5, 2.5, -1.5, -0.5, 2.5, -1.5, 0.5, 2.5, -1.25, 0.5, 2.5, -1.25, -0.5, 2.5, -1.5, -0.5, 2.5, 1, 0.5, -2.5, 1.5, 0.5, 2.5, 1.5, 0.5, 2.5, 1, 0.5, -2.5, 1, 0.5, -2.5, 1.5, 0.5, -2.5, -1.25, 0.5, 2.5, -1.25, -0.5, 2.5, -1.25, 0.5, -2.5, -1.25, 0.5, -2.5, -1.25, -0.5, 2.5, -1.25, -0.5, 2.5, -0.25, 0.5, 2.5, 0, -0.5, 2.5, -0.25, -0.5, 2.5, -0.25, 0.5, 2.5, 0, 0.5, 2.5, 0, -0.5, 2.5, 1.5, 0.5, 2.5, 1, -0.5, 2.5, 1, 0.5, 2.5, 1.5, 0.5, 2.5, 1.5, -0.5, 2.5, 1, -0.5, 2.5, -1.25, -0.5, -2.5, -1.5, -0.5, 2.5, -1.5, -0.5, 2.5, -1.25, -0.5, -2.5, -1.25, -0.5, -2.5, -1.5, -0.5, -2.5, -0.25, -0.5, 2.5, -0.25, 0.5, 2.5, -0.25, -0.5, -2.5, -0.25, -0.5, -2.5, -0.25, 0.5, 2.5, -0.25, 0.5, -2.5, 0, 0.5, 2.5, 0, -0.5, 2.5, 0, 0.5, -2.5, 0, 0.5, -2.5, 0, -0.5, 2.5, 0, -0.5, -2.5, 1, -0.5, 2.5, 1, 0.5, 2.5, 1, -0.5, -2.5, 1, -0.5, -2.5, 1, 0.5, 2.5, 1, 0.5, -2.5, -1.5, 0.5, -2.5, -1.25, -0.5, -2.5, -1.25, 0.5, -2.5, -1.5, 0.5, -2.5, -1.5, -0.5, -2.5, -1.25, -0.5, 2.5, -1.5, -0.5, -2.5, -1.5, 0.5, 2.5, -1.5, 0.5, 2.5, -1.5, -0.5, -2.5, -1.5, -0.5, -2.5, -1.5, 0.5)
 
-[node name="kitchen_Floor" type="CSGBox3D" parent="Floor" unique_id=1326022943]
-use_collision = true
-size = Vector3(10, 0.5, 10)
+[sub_resource type="BoxShape3D" id="BoxShape3D_wsysc"]
+size = Vector3(5, 3, 0.20000002)
 
-[node name="arcades_Floor" type="CSGBox3D" parent="Floor" unique_id=1258087797]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -1)
-use_collision = true
-size = Vector3(10, 0.5, 6)
+[sub_resource type="BoxShape3D" id="BoxShape3D_brwoj"]
+size = Vector3(5, 3, 0.20000002)
 
-[node name="pantry_Floor" type="CSGBox3D" parent="Floor" unique_id=140740845]
-transform = Transform3D(-0.00011138519, 0, 1, 0, 1, 0, -1, 0, -0.00011138519, -1.5000443, 0, 7.5)
-use_collision = true
-size = Vector3(5, 0.5, 4.8)
+[sub_resource type="BoxShape3D" id="BoxShape3D_eu4ay"]
+size = Vector3(0.20000002, 3, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iuomd"]
+size = Vector3(3, 3.2, 0.10000006)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_18otj"]
+size = Vector3(0.8000002, 1.8, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ngmj2"]
+size = Vector3(0.8000001, 0.90999997, 0.647459)
+
+[node name="Kitchen" type="Node3D" unique_id=77068877]
+
+[node name="kitchen_model" parent="." unique_id=619189989 instance=ExtResource("1_uac6y")]
+
+[node name="bar2" parent="kitchen_model" index="4" unique_id=1411016833]
+surface_material_override/1 = ExtResource("2_f22sl")
+
+[node name="counter2" parent="kitchen_model" index="6" unique_id=1258258666]
+surface_material_override/1 = ExtResource("2_f22sl")
+
+[node name="counter23" parent="kitchen_model" index="7" unique_id=94084468]
+surface_material_override/1 = ExtResource("2_f22sl")
+
+[node name="counter32" parent="kitchen_model" index="8" unique_id=1318777922]
+surface_material_override/1 = ExtResource("2_f22sl")
+
+[node name="Collision_shapes" type="Node3D" parent="." unique_id=320648332]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Collision_shapes" unique_id=514423131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 3.25, -3.4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D" unique_id=1320127501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_uac6y")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Collision_shapes" unique_id=162854899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4.25, -1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D2" unique_id=1754157619]
+shape = SubResource("BoxShape3D_f22sl")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="Collision_shapes" unique_id=1302412169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2.232621, 1.8999999)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D3" unique_id=149757991]
+shape = SubResource("BoxShape3D_mkp1x")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="Collision_shapes" unique_id=1268584535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 2.25, -3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D4" unique_id=656631119]
+shape = SubResource("BoxShape3D_aeqw5")
+
+[node name="StaticBody3D5" type="StaticBody3D" parent="Collision_shapes" unique_id=888103940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.75, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D5" unique_id=1325235254]
+shape = SubResource("BoxShape3D_8edsd")
+
+[node name="StaticBody3D6" type="StaticBody3D" parent="Collision_shapes" unique_id=372099962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0500007, 0.75, -0.79999924)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D6" unique_id=968941592]
+shape = SubResource("BoxShape3D_yocdq")
+
+[node name="StaticBody3D7" type="StaticBody3D" parent="Collision_shapes" unique_id=919682479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8000002, 0.75, -4.049999)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D7" unique_id=722443908]
+shape = SubResource("BoxShape3D_4il8p")
+
+[node name="StaticBody3D8" type="StaticBody3D" parent="Collision_shapes" unique_id=1766660401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3000002, 0.75, -4.049999)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D8" unique_id=319732032]
+shape = SubResource("ConcavePolygonShape3D_iuomd")
+
+[node name="StaticBody3D9" type="StaticBody3D" parent="Collision_shapes" unique_id=1832276981]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D9" unique_id=1487791713]
+shape = SubResource("ConcavePolygonShape3D_f22sl")
+
+[node name="StaticBody3D10" type="StaticBody3D" parent="Collision_shapes" unique_id=1528721217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005454311, 4.25, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D10" unique_id=1737847881]
+shape = SubResource("BoxShape3D_x86di")
+
+[node name="StaticBody3D11" type="StaticBody3D" parent="Collision_shapes" unique_id=255462283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2187102, -4.899995)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D11" unique_id=1839141318]
+shape = SubResource("BoxShape3D_lyaog")
+
+[node name="StaticBody3D12" type="StaticBody3D" parent="Collision_shapes" unique_id=743380368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 4.9)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D12" unique_id=1142740246]
+shape = SubResource("ConcavePolygonShape3D_18otj")
+
+[node name="StaticBody3D13" type="StaticBody3D" parent="Collision_shapes" unique_id=776653830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8999953, 2.2187102, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D13" unique_id=182530218]
+shape = SubResource("BoxShape3D_lia36")
+
+[node name="StaticBody3D14" type="StaticBody3D" parent="Collision_shapes" unique_id=1972866122]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D14" unique_id=1335852731]
+shape = SubResource("ConcavePolygonShape3D_ngmj2")
+
+[node name="StaticBody3D15" type="StaticBody3D" parent="Collision_shapes" unique_id=2081045857]
+transform = Transform3D(-0.000111460686, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -0.000111460686, -1.5000443, 4, 7.4999995)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D15" unique_id=1694203006]
+shape = SubResource("BoxShape3D_oqwyg")
+
+[node name="StaticBody3D16" type="StaticBody3D" parent="Collision_shapes" unique_id=474690833]
+transform = Transform3D(-0.000111460686, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -0.000111460686, -3.400045, 1.75, 7.5002117)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D16" unique_id=220990604]
+shape = SubResource("ConcavePolygonShape3D_bfcdw")
+
+[node name="StaticBody3D17" type="StaticBody3D" parent="Collision_shapes" unique_id=1576547807]
+transform = Transform3D(-0.000111460686, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -0.000111460686, 0.39995527, 1.75, 7.4997883)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D17" unique_id=1869778445]
+shape = SubResource("ConcavePolygonShape3D_4b7wh")
+
+[node name="StaticBody3D18" type="StaticBody3D" parent="Collision_shapes" unique_id=682501886]
+transform = Transform3D(-0.000111460686, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -0.000111460686, -3.8000445, 1.75, 7.500256)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D18" unique_id=435539801]
+shape = SubResource("BoxShape3D_wsysc")
+
+[node name="StaticBody3D19" type="StaticBody3D" parent="Collision_shapes" unique_id=1041325700]
+transform = Transform3D(-0.000111460686, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -0.000111460686, 0.79995584, 1.75, 7.499744)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D19" unique_id=1042370093]
+shape = SubResource("BoxShape3D_brwoj")
+
+[node name="StaticBody3D20" type="StaticBody3D" parent="Collision_shapes" unique_id=1598788726]
+transform = Transform3D(-0.000111460686, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -0.000111460686, -1.4997773, 1.75, 9.9)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D20" unique_id=598259708]
+shape = SubResource("BoxShape3D_eu4ay")
+
+[node name="StaticBody3D21" type="StaticBody3D" parent="Collision_shapes" unique_id=476493321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.85, 5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision_shapes/StaticBody3D21" unique_id=731729115]
+shape = SubResource("BoxShape3D_iuomd")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=27755867]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.7, 4, 0)
+shadow_enabled = true
+spot_range = 8.0
+spot_angle = 60.0
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=819650738]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.5, 4.5, 7.5)
+shadow_enabled = true
+spot_range = 6.0
+
+[node name="furniture" type="Node3D" parent="." unique_id=1758343765]
+
+[node name="kitchennette-fridge" parent="furniture" unique_id=1672257356 instance=ExtResource("4_yocdq")]
+transform = Transform3D(-6.556708e-08, 0, 2, 0, 1.5, 0, -1.5, 0, -8.742278e-08, -4.6, 0.2, 4)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="furniture/kitchennette-fridge/fridge" parent_id_path=PackedInt32Array(1672257356, 1919779216) index="0" unique_id=1045080805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1920929e-07, 0.9, 0.060000002)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="furniture/kitchennette-fridge/fridge/StaticBody3D" unique_id=1492916733]
+shape = SubResource("BoxShape3D_18otj")
+
+[node name="kitchennette-stove" parent="furniture" unique_id=1985019683 instance=ExtResource("5_4il8p")]
+transform = Transform3D(2.4, 0, 0, 0, 1.1, 0, 0, 0, 2.4, 0.75, 0.25, -4.8)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="furniture/kitchennette-stove/stove" parent_id_path=PackedInt32Array(1985019683, 1041920569) index="0" unique_id=1285225245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9802322e-08, 0.45499998, 0.023729503)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="furniture/kitchennette-stove/stove/StaticBody3D" unique_id=2022100993]
+shape = SubResource("BoxShape3D_ngmj2")
+
+[node name="Plants" type="Node3D" parent="furniture" unique_id=2035764673]
+
+[node name="MBJ_PlantPack01_Pot01_LOD3_v001" parent="furniture/Plants" unique_id=1467497859 instance=ExtResource("5_iuomd")]
+transform = Transform3D(0.73528206, 0, 0.67776126, 0, 1, 0, -0.67776126, 0, 0.73528206, -4.3563366, 1.2515444, -4.376067)
+
+[node name="MBJ_PlantPack01_Plant01v001" parent="furniture/Plants/MBJ_PlantPack01_Pot01_LOD3_v001" unique_id=570558991 instance=ExtResource("6_x86di")]
+
+[node name="MBJ_PlantPack01_Pot03_LOD3_v001" parent="furniture/Plants" unique_id=571326617 instance=ExtResource("7_lyaog")]
+transform = Transform3D(0.7923865, 0, -0.6100194, 0, 1, 0, 0.6100194, 0, 0.7923865, 4.4964404, 1.2463207, -4.484052)
+
+[node name="MBJ_PlantPack01_Plant02v001" parent="furniture/Plants/MBJ_PlantPack01_Pot03_LOD3_v001" unique_id=1805878731 instance=ExtResource("8_18otj")]
+
+[node name="MBJ_PlantPack01_Pot02_LOD3_v001" parent="furniture/Plants" unique_id=951400627 instance=ExtResource("9_oqwyg")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 1.6860154, 0.39593565, 0.64765555)
+
+[node name="MBJ_PlantPack01_Plant04v001" parent="furniture/Plants/MBJ_PlantPack01_Pot02_LOD3_v001" unique_id=18106166 instance=ExtResource("10_bfcdw")]
+
+[node name="MBJ_PlantPack01_Pot02_LOD3_v002" parent="furniture/Plants" unique_id=1857644848 instance=ExtResource("9_oqwyg")]
+transform = Transform3D(-0.4, 0, -3.4969112e-08, 0, 0.4, 0, 3.4969112e-08, 0, -0.4, 0.67869616, 0.39233822, -0.62540644)
+
+[node name="MBJ_PlantPack01_Plant04v001" parent="furniture/Plants/MBJ_PlantPack01_Pot02_LOD3_v002" unique_id=1120158524 instance=ExtResource("10_bfcdw")]
+
+[node name="MBJ_PlantPack01_Pot04_LOD3_v001" parent="furniture/Plants" unique_id=1758258731 instance=ExtResource("11_4b7wh")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.25977284, 0.396096, 0.63714194)
+
+[node name="MBJ_PlantPack01_Plant05v001" parent="furniture/Plants/MBJ_PlantPack01_Pot04_LOD3_v001" unique_id=755411178 instance=ExtResource("12_wsysc")]
+
+[node name="MBJ_PlantPack01_Pot05_LOD3_v001" parent="furniture/Plants" unique_id=1809761031 instance=ExtResource("13_brwoj")]
+transform = Transform3D(-0.5, 0, -7.54979e-08, 0, 0.5, 0, 7.54979e-08, 0, -0.5, 1.6167653, 0.4382584, -0.57064694)
+
+[node name="MBJ_PlantPack01_Plant03v001" parent="furniture/Plants/MBJ_PlantPack01_Pot05_LOD3_v001" unique_id=936676864 instance=ExtResource("14_eu4ay")]
+
+[node name="MBJ_PlantPack01_Pot05_LOD3_v003" parent="furniture/Plants" unique_id=375357288 instance=ExtResource("13_brwoj")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.67810774, 0.4382584, 0.67383164)
+
+[node name="MBJ_PlantPack01_Plant03v001" parent="furniture/Plants/MBJ_PlantPack01_Pot05_LOD3_v003" unique_id=1593173951 instance=ExtResource("14_eu4ay")]
+
+[node name="MBJ_PlantPack01_Pot05_LOD3_v002" parent="furniture/Plants" unique_id=310834531 instance=ExtResource("13_brwoj")]
+transform = Transform3D(-0.5, 0, -7.54979e-08, 0, 0.5, 0, 7.54979e-08, 0, -0.5, -0.15707982, 0.4382584, -0.57064694)
+
+[node name="MBJ_PlantPack01_Plant05v001" parent="furniture/Plants/MBJ_PlantPack01_Pot05_LOD3_v002" unique_id=619122155 instance=ExtResource("12_wsysc")]
+
+[node name="MBJ_PlantPack01_Pot04_LOD3_v002" parent="furniture/Plants" unique_id=1091166759 instance=ExtResource("11_4b7wh")]
+transform = Transform3D(-1.7484556e-08, 0, -0.4, 0, 0.4, 0, 0.4, 0, -1.7484556e-08, -0.60513204, 0.40252876, 0)
+
+[node name="MBJ_PlantPack01_Plant01v001" parent="furniture/Plants/MBJ_PlantPack01_Pot04_LOD3_v002" unique_id=1257053526 instance=ExtResource("6_x86di")]
+
+[node name="MBJ_PlantPack01_Pot03_LOD3_v002" parent="furniture/Plants" unique_id=1323147805 instance=ExtResource("7_lyaog")]
+transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-08, 2.126664, 0.39970452, 0)
+
+[node name="MBJ_PlantPack01_Plant02v001" parent="furniture/Plants/MBJ_PlantPack01_Pot03_LOD3_v002" unique_id=2043540329 instance=ExtResource("8_18otj")]
+
+[editable path="kitchen_model"]
+[editable path="furniture/kitchennette-fridge"]
+[editable path="furniture/kitchennette-stove"]

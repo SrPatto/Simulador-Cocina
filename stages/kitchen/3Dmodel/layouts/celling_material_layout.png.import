@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://gv2wdph5lwx0"
-path="res://.godot/imported/celling_material_layout.png-652a836a6e2de9830df184156366199b.ctex"
+path="res://.godot/imported/celling_material_layout.png-3d3f7ab8ade256c81a0a410a4e7bade3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://stages/kitchen/3Dmodel/celling_material_layout.png"
-dest_files=["res://.godot/imported/celling_material_layout.png-652a836a6e2de9830df184156366199b.ctex"]
+source_file="res://stages/kitchen/3Dmodel/layouts/celling_material_layout.png"
+dest_files=["res://.godot/imported/celling_material_layout.png-3d3f7ab8ade256c81a0a410a4e7bade3.ctex"]
 
 [params]
 

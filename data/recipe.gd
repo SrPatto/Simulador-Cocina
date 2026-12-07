@@ -2,7 +2,7 @@ class_name Recipe
 extends Resource
 ## A single transformation: inputs -> outputs, performed by one type of station.
 
-enum StationType { CUTTING, STIRRING, SKILLET, ASSEMBLY }
+enum StationType { CUTTING, STIRRING, SKILLET, ASSEMBLY, WASHING }
 
 @export var id: StringName
 @export var display_name: String = ""
@@ -12,7 +12,7 @@ enum StationType { CUTTING, STIRRING, SKILLET, ASSEMBLY }
 ## Tool needed to perform the recipe (&"knife", &"spoon"...). Empty means no tool is required.
 @export var required_tool: StringName = &""
 ## Meaning depends on the station:
-## CUTTING = number of cuts, STIRRING = number of full turns, SKILLET = seconds of cooking.
+## CUTTING = number of cuts, STIRRING = number of full turns, SKILLET and WASHING = seconds.
 @export var work_amount: float = 1.0
 ## SKILLET only: minimum heat (0..1) needed for the food to cook.
 @export_range(0.0, 1.0) var min_heat: float = 0.0
