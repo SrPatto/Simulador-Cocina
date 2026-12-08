@@ -79,7 +79,7 @@ metadata/_custom_type_script = "uid://b18kkstg643yw"
 [node name="RightHand" parent="XROrigin3D/Right_hand" unique_id=1040296044 instance=ExtResource("6_dg77c")]
 
 [node name="Knife" parent="." unique_id=1542828154 instance=ExtResource("4_272bh")]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -2.374062, 1.9227133, -4.0416603)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.5884411, 1.4867206, -3.9816697)
 picked_up_layer = 65536
 
 [node name="CuttingBoard" parent="." unique_id=1791498959 instance=ExtResource("9_board")]
@@ -97,8 +97,14 @@ knife = NodePath("../Knife")
 [node name="tomato" type="Marker3D" parent="PantrySpawner" unique_id=1279256341]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.35, -1)
 
+[node name="carrot" type="Marker3D" parent="PantrySpawner" unique_id=1811429747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.1, -1)
+
 [node name="lettuce" type="Marker3D" parent="PantrySpawner" unique_id=1953218514]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.35, 0)
+
+[node name="onion" type="Marker3D" parent="PantrySpawner" unique_id=377866696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.1, 0)
 
 [node name="cheese" type="Marker3D" parent="PantrySpawner" unique_id=649771980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.35, 1)
