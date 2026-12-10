@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://coye7ixnhnr8" path="res://stages/kitchen/3Dmodel/kitchen_model.glb" id="1_uac6y"]
 [ext_resource type="Material" uid="uid://dg71b34y11a8j" path="res://stages/kitchen/3Dmodel/azulejos_shader.tres" id="2_f22sl"]
 [ext_resource type="PackedScene" uid="uid://6scqx1yfxnid" path="res://assets/lightdreamerlabs-3d-kitchenette-pack/kitchennette-fridge.glb" id="4_yocdq"]
-[ext_resource type="PackedScene" uid="uid://3hht70r6gved" path="res://assets/lightdreamerlabs-3d-kitchenette-pack/kitchennette-stove.glb" id="5_4il8p"]
 [ext_resource type="PackedScene" uid="uid://cblkbnra7nfiv" path="res://assets/Pots/MBJ_PlantPack01_Pot01_LOD3_v001.fbx" id="5_iuomd"]
 [ext_resource type="PackedScene" uid="uid://c2vsin3r6ej2h" path="res://assets/Plants/MaterialBased/MBJ_PlantPack01_Plant01v001.fbx" id="6_x86di"]
 [ext_resource type="PackedScene" uid="uid://fwcs78d6p5s0" path="res://assets/Pots/MBJ_PlantPack01_Pot03_LOD3_v001.fbx" id="7_lyaog"]
@@ -14,6 +13,11 @@
 [ext_resource type="PackedScene" uid="uid://bm0gexvtg7ehd" path="res://assets/Plants/MaterialBased/MBJ_PlantPack01_Plant05v001.fbx" id="12_wsysc"]
 [ext_resource type="PackedScene" uid="uid://b6loeeurnp6wi" path="res://assets/Pots/MBJ_PlantPack01_Pot05_LOD3_v001.fbx" id="13_brwoj"]
 [ext_resource type="PackedScene" uid="uid://l3ogyqlof5oa" path="res://assets/Plants/MaterialBased/MBJ_PlantPack01_Plant03v001.fbx" id="14_eu4ay"]
+[ext_resource type="PackedScene" uid="uid://bhlvpx3f2assn" path="res://assets/Paintings/firestarter.glb" id="15_bfcdw"]
+[ext_resource type="PackedScene" uid="uid://bpkh8od672rr6" path="res://assets/dishes/dish_0.glb" id="15_brwoj"]
+[ext_resource type="PackedScene" uid="uid://7eym38khqfl8" path="res://assets/dishes/dish_1.glb" id="16_eu4ay"]
+[ext_resource type="PackedScene" uid="uid://be7gi6gjcg8er" path="res://assets/dishes/dish_2.glb" id="17_b7ea6"]
+[ext_resource type="PackedScene" uid="uid://dg51txwulmqpi" path="res://assets/dishes/xayah_rakan.glb" id="18_ynxv1"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uac6y"]
 size = Vector3(9, 5, 1)
@@ -81,23 +85,26 @@ size = Vector3(3, 3.2, 0.10000006)
 [sub_resource type="BoxShape3D" id="BoxShape3D_18otj"]
 size = Vector3(0.8000002, 1.8, 0.7)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ngmj2"]
-size = Vector3(0.8000001, 0.90999997, 0.647459)
-
 [node name="Kitchen" type="Node3D" unique_id=77068877]
 
 [node name="kitchen_model" parent="." unique_id=619189989 instance=ExtResource("1_uac6y")]
 
-[node name="bar2" parent="kitchen_model" index="4" unique_id=1418754657]
+[node name="arcades2" parent="kitchen_model" index="0" unique_id=180123121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.09490824)
+
+[node name="arcades_Ceiling2" parent="kitchen_model" index="1" unique_id=179824111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.035)
+
+[node name="bar2" parent="kitchen_model" index="4" unique_id=1439989137]
 surface_material_override/1 = ExtResource("2_f22sl")
 
-[node name="counter2" parent="kitchen_model" index="6" unique_id=1554571819]
+[node name="counter2" parent="kitchen_model" index="6" unique_id=1457220717]
 surface_material_override/1 = ExtResource("2_f22sl")
 
-[node name="counter23" parent="kitchen_model" index="7" unique_id=678791438]
+[node name="counter23" parent="kitchen_model" index="7" unique_id=215870592]
 surface_material_override/1 = ExtResource("2_f22sl")
 
-[node name="counter32" parent="kitchen_model" index="8" unique_id=315729143]
+[node name="counter32" parent="kitchen_model" index="8" unique_id=727755630]
 surface_material_override/1 = ExtResource("2_f22sl")
 
 [node name="Collision_shapes" type="Node3D" parent="." unique_id=320648332]
@@ -238,6 +245,11 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.5
 shadow_enabled = true
 spot_range = 6.0
 
+[node name="SpotLight3D3" type="SpotLight3D" parent="." unique_id=840688944]
+transform = Transform3D(1, 0, 0, 0, -0.70710677, 0.70710677, 0, -0.70710677, -0.70710677, -1.5, 4.5, 7.5)
+shadow_enabled = true
+spot_range = 4.5
+
 [node name="furniture" type="Node3D" parent="." unique_id=1758343765]
 
 [node name="kitchennette-fridge" parent="furniture" unique_id=1672257356 instance=ExtResource("4_yocdq")]
@@ -248,15 +260,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1920929e-07, 0.9, 0.0600000
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="furniture/kitchennette-fridge/fridge/StaticBody3D" unique_id=1492916733]
 shape = SubResource("BoxShape3D_18otj")
-
-[node name="kitchennette-stove" parent="furniture" unique_id=1985019683 instance=ExtResource("5_4il8p")]
-transform = Transform3D(2.4, 0, 0, 0, 1.1, 0, 0, 0, 2.4, 0.75, 0.25, -4.8)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="furniture/kitchennette-stove/stove" parent_id_path=PackedInt32Array(1985019683, 1041920569) index="0" unique_id=1285225245]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9802322e-08, 0.45499998, 0.023729503)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="furniture/kitchennette-stove/stove/StaticBody3D" unique_id=2022100993]
-shape = SubResource("BoxShape3D_ngmj2")
 
 [node name="Plants" type="Node3D" parent="furniture" unique_id=2035764673]
 
@@ -310,6 +313,40 @@ transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-
 
 [node name="MBJ_PlantPack01_Plant02v001" parent="furniture/Plants/MBJ_PlantPack01_Pot03_LOD3_v002" unique_id=2043540329 instance=ExtResource("8_18otj")]
 
+[node name="walls_decoration" type="Node3D" parent="furniture" unique_id=613655204]
+
+[node name="firestarter" parent="furniture/walls_decoration" unique_id=303214271 instance=ExtResource("15_bfcdw")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.5, 2.4, 9.76)
+
+[node name="dish_0" parent="furniture/walls_decoration" unique_id=1767682698 instance=ExtResource("15_brwoj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.771, 3.2095084, 1.803765)
+
+[node name="dish_1" parent="furniture/walls_decoration" unique_id=2024543442 instance=ExtResource("16_eu4ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.771, 2.7095084, 1.803765)
+
+[node name="dish_2" parent="furniture/walls_decoration" unique_id=1340690363 instance=ExtResource("17_b7ea6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.771, 2.2095084, 1.803765)
+
+[node name="dish_3" parent="furniture/walls_decoration" unique_id=926071887 instance=ExtResource("15_brwoj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.771, 2.7095084, 2.803765)
+
+[node name="dish_4" parent="furniture/walls_decoration" unique_id=2058432899 instance=ExtResource("16_eu4ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.771, 2.2095084, 2.803765)
+
+[node name="dish_5" parent="furniture/walls_decoration" unique_id=784692558 instance=ExtResource("17_b7ea6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.771, 3.2095084, 2.803765)
+
+[node name="dish_6" parent="furniture/walls_decoration" unique_id=1072471688 instance=ExtResource("15_brwoj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.771, 2.2095084, 3.8037648)
+
+[node name="dish_7" parent="furniture/walls_decoration" unique_id=1420567166 instance=ExtResource("16_eu4ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.771, 3.2095084, 3.8037648)
+
+[node name="dish_8" parent="furniture/walls_decoration" unique_id=462867532 instance=ExtResource("17_b7ea6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.771, 2.7095084, 3.8037648)
+
+[node name="xayah_rakan" parent="furniture/walls_decoration" unique_id=1320407562 instance=ExtResource("18_ynxv1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.4, 2.5, 4.771)
+
 [editable path="kitchen_model"]
 [editable path="furniture/kitchennette-fridge"]
-[editable path="furniture/kitchennette-stove"]

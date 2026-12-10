@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/burn_feedback.gd" id="1_feedback"]
+
+[node name="BurnFeedback" type="Node"]
+script = ExtResource("1_feedback")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_ingredient_burger_trash.obj" id="1_pefc8"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="2_dslmw"]
+
+[resource]
+script = ExtResource("2_dslmw")
+id = &"burger_patty_burnt"
+display_name = "Burnt patty"
+mesh = ExtResource("1_pefc8")
+mesh_scale = 0.2
+collision_size = Vector3(0.14, 0.040000003, 0.14)
+layer_height = 0.040000003

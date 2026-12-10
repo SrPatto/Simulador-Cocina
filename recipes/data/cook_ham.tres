@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_18twg"]
+[ext_resource type="Resource" path="res://ingredient/data/ham.tres" id="2_survg"]
+[ext_resource type="Resource" path="res://ingredient/data/ham_cooked.tres" id="3_ooucb"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="4_kxfp3"]
+
+[resource]
+script = ExtResource("4_kxfp3")
+id = &"cook_ham"
+display_name = "Cook ham"
+station_type = 2
+inputs = Array[ExtResource("1_18twg")]([ExtResource("2_survg")])
+outputs = Array[ExtResource("1_18twg")]([ExtResource("3_ooucb")])
+work_amount = 4.0
+min_heat = 0.5

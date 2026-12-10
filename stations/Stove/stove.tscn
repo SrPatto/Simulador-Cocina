@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://dapwrh2by82gn"]
+
+[ext_resource type="Script" uid="uid://bxq6taj1cooko" path="res://stations/Stove/stove.gd" id="1_stove"]
+[ext_resource type="Script" uid="uid://dt1ff11a2ohm1" path="res://stations/Stove/stove_burner.gd" id="2_burner"]
+[ext_resource type="Script" uid="uid://sfwybg7rf3fv" path="res://stations/Stove/hot_surface.gd" id="3_hot"]
+[ext_resource type="PackedScene" uid="uid://c0bj2s4jvkg8o" path="res://assets/kitchennette/kitchennette-stove.glb" id="4_model"]
+[ext_resource type="PackedScene" path="res://stations/Stove/stove_knob.tscn" id="5_knob"]
+[ext_resource type="PackedScene" uid="uid://ctocqyg4mtc36" path="res://stations/Stove/pan.tscn" id="6_pan"]
+
+[sub_resource type="BoxShape3D" id="Box_cabinet"]
+size = Vector3(1.9153931, 0.9833008, 1.5263814)
+
+[sub_resource type="CylinderShape3D" id="Disc_small"]
+height = 0.01
+radius = 0.22
+
+[sub_resource type="CylinderShape3D" id="Disc_big"]
+height = 0.01
+radius = 0.28
+
+[sub_resource type="CylinderMesh" id="Glow_small"]
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.003
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="Zone_small"]
+height = 0.08
+radius = 0.09
+
+[sub_resource type="CylinderShape3D" id="Hot_small"]
+height = 0.05
+radius = 0.12
+
+[sub_resource type="CylinderMesh" id="Glow_big"]
+top_radius = 0.115
+bottom_radius = 0.115
+height = 0.003
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="Zone_big"]
+height = 0.08
+radius = 0.115
+
+[sub_resource type="CylinderShape3D" id="Hot_big"]
+height = 0.05
+radius = 0.145
+
+[node name="Stove" type="Node3D" unique_id=18509260]
+script = ExtResource("1_stove")
+
+[node name="Model" parent="." unique_id=1190314076 instance=ExtResource("4_model")]
+transform = Transform3D(2.4, 0, 0, 0, 1.1, 0, 0, 0, 2.4, 0, 0, 0)
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=386358073]
+
+[node name="Cabinet" type="CollisionShape3D" parent="Body" unique_id=1501655850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0024248064, 0.4934082, 0.7339454)
+shape = SubResource("Box_cabinet")
+
+[node name="DiscBL" type="CollisionShape3D" parent="Body" unique_id=1511633096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 1, 0.42)
+shape = SubResource("Disc_small")
+
+[node name="DiscFL" type="CollisionShape3D" parent="Body" unique_id=316827953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 1, 1.03)
+shape = SubResource("Disc_big")
+
+[node name="DiscFR" type="CollisionShape3D" parent="Body" unique_id=1786560127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 1, 1.03)
+shape = SubResource("Disc_big")
+
+[node name="DiscBR" type="CollisionShape3D" parent="Body" unique_id=1350137718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 1, 0.42)
+shape = SubResource("Disc_small")
+
+[node name="Burners" type="Node3D" parent="." unique_id=1610531969]
+transform = Transform3D(2.4, 0, 0, 0, 1.1, 0, 0, 0, 2.4, 0, 0, 0)
+
+[node name="BurnerBL" type="Node3D" parent="Burners" unique_id=284998508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.91, 0.173)
+script = ExtResource("2_burner")
+radius = 0.09
+
+[node name="Glow" type="MeshInstance3D" parent="Burners/BurnerBL" unique_id=1082198102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025, 0)
+mesh = SubResource("Glow_small")
+
+[node name="Light" type="OmniLight3D" parent="Burners/BurnerBL" unique_id=622440367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+light_color = Color(1, 0.45, 0.15, 1)
+light_energy = 0.0
+omni_range = 0.6
+
+[node name="PanZone" type="Area3D" parent="Burners/BurnerBL" unique_id=1410491319]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Burners/BurnerBL/PanZone" unique_id=459097977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+shape = SubResource("Zone_small")
+
+[node name="HotSurface" type="Area3D" parent="Burners/BurnerBL" unique_id=451756696]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_hot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Burners/BurnerBL/HotSurface" unique_id=412342400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("Hot_small")
+
+[node name="BurnerFL" type="Node3D" parent="Burners" unique_id=1650540066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.91, 0.428)
+script = ExtResource("2_burner")
+radius = 0.115
+
+[node name="Glow" type="MeshInstance3D" parent="Burners/BurnerFL" unique_id=1382709891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025, 0)
+mesh = SubResource("Glow_big")
+
+[node name="Light" type="OmniLight3D" parent="Burners/BurnerFL" unique_id=69827603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+light_color = Color(1, 0.45, 0.15, 1)
+light_energy = 0.0
+omni_range = 0.6
+
+[node name="PanZone" type="Area3D" parent="Burners/BurnerFL" unique_id=1456886417]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Burners/BurnerFL/PanZone" unique_id=1453555955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+shape = SubResource("Zone_big")
+
+[node name="HotSurface" type="Area3D" parent="Burners/BurnerFL" unique_id=1503175082]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_hot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Burners/BurnerFL/HotSurface" unique_id=1691818860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("Hot_big")
+
+[node name="BurnerFR" type="Node3D" parent="Burners" unique_id=46086248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.91, 0.428)
+script = ExtResource("2_burner")
+radius = 0.115
+
+[node name="Glow" type="MeshInstance3D" parent="Burners/BurnerFR" unique_id=1692032349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025, 0)
+mesh = SubResource("Glow_big")
+
+[node name="Light" type="OmniLight3D" parent="Burners/BurnerFR" unique_id=1285563990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+light_color = Color(1, 0.45, 0.15, 1)
+light_energy = 0.0
+omni_range = 0.6
+
+[node name="PanZone" type="Area3D" parent="Burners/BurnerFR" unique_id=397742681]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Burners/BurnerFR/PanZone" unique_id=882346792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+shape = SubResource("Zone_big")
+
+[node name="HotSurface" type="Area3D" parent="Burners/BurnerFR" unique_id=1678925920]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_hot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Burners/BurnerFR/HotSurface" unique_id=202077078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("Hot_big")
+
+[node name="BurnerBR" type="Node3D" parent="Burners" unique_id=209527501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.91, 0.173)
+script = ExtResource("2_burner")
+radius = 0.09
+
+[node name="Glow" type="MeshInstance3D" parent="Burners/BurnerBR" unique_id=268985959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025, 0)
+mesh = SubResource("Glow_small")
+
+[node name="Light" type="OmniLight3D" parent="Burners/BurnerBR" unique_id=214986808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+light_color = Color(1, 0.45, 0.15, 1)
+light_energy = 0.0
+omni_range = 0.6
+
+[node name="PanZone" type="Area3D" parent="Burners/BurnerBR" unique_id=1765077912]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Burners/BurnerBR/PanZone" unique_id=1339996424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+shape = SubResource("Zone_small")
+
+[node name="HotSurface" type="Area3D" parent="Burners/BurnerBR" unique_id=1247907638]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_hot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Burners/BurnerBR/HotSurface" unique_id=1435073737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("Hot_small")
+
+[node name="Knobs" type="Node3D" parent="." unique_id=890472841]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.84, 0.25)
+
+[node name="Knob0" parent="Knobs" unique_id=1624120053 instance=ExtResource("5_knob")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.3, 0, 0.641)
+
+[node name="Knob1" parent="Knobs" unique_id=2054761180 instance=ExtResource("5_knob")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.1, 0, 0.641)
+
+[node name="Knob2" parent="Knobs" unique_id=1021765263 instance=ExtResource("5_knob")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.1, 0, 0.641)
+
+[node name="Knob3" parent="Knobs" unique_id=1784857197 instance=ExtResource("5_knob")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.3, 0, 0.641)
+
+[node name="Pan" parent="." unique_id=344760014 instance=ExtResource("6_pan")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -0.48, 1.01, 1.03)

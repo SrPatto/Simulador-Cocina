@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_0b0jp"]
+[ext_resource type="Resource" path="res://ingredient/data/burger_patty.tres" id="2_1n3c0"]
+[ext_resource type="Resource" path="res://ingredient/data/burger_patty_burnt.tres" id="3_ia1wd"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="4_fqsbu"]
+
+[resource]
+script = ExtResource("4_fqsbu")
+id = &"burn_patty"
+display_name = "Burn patty"
+station_type = 2
+inputs = Array[ExtResource("1_0b0jp")]([ExtResource("2_1n3c0")])
+outputs = Array[ExtResource("1_0b0jp")]([ExtResource("3_ia1wd")])
+work_amount = 8.0
+min_heat = 0.5

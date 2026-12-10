@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/obj/food_ingredient_ham_cooked.obj" id="1_t5lwf"]
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="2_wg252"]
+
+[resource]
+script = ExtResource("2_wg252")
+id = &"ham_cooked"
+display_name = "Cooked ham"
+mesh = ExtResource("1_t5lwf")
+mesh_scale = 0.2
+mesh_offset = Vector3(-0.0399593, 0.08292621, -6.8801644e-05)
+collision_size = Vector3(0.2782202, 0.1659998, 0.16600001)
+layer_height = 0.1659998

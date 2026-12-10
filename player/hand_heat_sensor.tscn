@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/hand_heat_sensor.gd" id="1_sensor"]
+
+[sub_resource type="SphereShape3D" id="Sphere_hand"]
+radius = 0.04
+
+[node name="HandHeatSensor" type="Area3D"]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_sensor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Sphere_hand")

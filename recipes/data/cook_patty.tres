@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_toii5"]
+[ext_resource type="Resource" path="res://ingredient/data/burger_patty_raw.tres" id="2_rbp7h"]
+[ext_resource type="Resource" path="res://ingredient/data/burger_patty.tres" id="3_ppjgo"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="4_gaumu"]
+
+[resource]
+script = ExtResource("4_gaumu")
+id = &"cook_patty"
+display_name = "Cook patty"
+station_type = 2
+inputs = Array[ExtResource("1_toii5")]([ExtResource("2_rbp7h")])
+outputs = Array[ExtResource("1_toii5")]([ExtResource("3_ppjgo")])
+work_amount = 6.0
+min_heat = 0.5

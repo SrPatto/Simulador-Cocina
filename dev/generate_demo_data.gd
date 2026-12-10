@@ -8,8 +8,9 @@ const OBJ_DIR := "res://assets/obj"
 const INGREDIENT_DIR := "res://ingredient/data"
 const RECIPE_DIR := "res://recipes/data"
 const MATERIAL_DIR := "res://ingredient/materials"
-## The Kenney models are about 0.7 m wide; this makes them a more comfortable size for VR hands.
-const MESH_SCALE := 0.5
+## The Kenney food models are about 0.7 m wide. At 0.2 a patty is 14 cm wide, which fits the kitchennette
+## stove and pan. Use 0.5 if your world is made of the big Kenney furniture instead.
+const MESH_SCALE := 0.2
 ## Colliders are never thinner than this, so thin slices do not tunnel through the board.
 const MIN_COLLIDER_HEIGHT := 0.04
 
@@ -31,6 +32,10 @@ const INGREDIENTS := {
 	&"bun_top": ["Top bun", "food_ingredient_bun_top"],
 	&"burger_patty_raw": ["Raw patty", "food_ingredient_burger_uncooked"],
 	&"burger_patty": ["Cooked patty", "food_ingredient_burger_cooked"],
+	&"burger_patty_burnt": ["Burnt patty", "food_ingredient_burger_trash"],
+	&"ham": ["Ham", "food_ingredient_ham"],
+	&"ham_cooked": ["Cooked ham", "food_ingredient_ham_cooked"],
+	&"ham_burnt": ["Burnt ham", "food_ingredient_ham_trash"],
 	&"burger": ["Burger", "food_burger"],
 	# Washed vegetables: same model with a wet overlay (third value = true).
 	&"tomato_washed": ["Washed tomato", "food_ingredient_tomato", true],
@@ -56,6 +61,13 @@ func _initialize() -> void:
 	_make_recipe(&"wash_lettuce", "Wash lettuce", Recipe.StationType.WASHING, [&"lettuce"], [&"lettuce_washed"], &"", 2)
 	_make_recipe(&"wash_onion", "Wash onion", Recipe.StationType.WASHING, [&"onion"], [&"onion_washed"], &"", 2)
 	_make_recipe(&"wash_carrot", "Wash carrot", Recipe.StationType.WASHING, [&"carrot"], [&"carrot_washed"], &"", 2)
+
+	# SKILLET recipes: food in a hot pan (work_amount = seconds at min_heat or hotter).
+	# A recipe whose id starts with "burn_" turns cooked food into burnt food, so leaving it too long ruins it.
+	_make_recipe(&"cook_patty", "Cook patty", Recipe.StationType.SKILLET, [&"burger_patty_raw"], [&"burger_patty"], &"", 6, 0.5)
+	_make_recipe(&"burn_patty", "Burn patty", Recipe.StationType.SKILLET, [&"burger_patty"], [&"burger_patty_burnt"], &"", 8, 0.5)
+	_make_recipe(&"cook_ham", "Cook ham", Recipe.StationType.SKILLET, [&"ham"], [&"ham_cooked"], &"", 4, 0.5)
+	_make_recipe(&"burn_ham", "Burn ham", Recipe.StationType.SKILLET, [&"ham_cooked"], [&"ham_burnt"], &"", 6, 0.5)
 
 	# CUTTING recipes: one ingredient, hit N times with the knife. Vegetables must be washed first.
 	_make_recipe(&"cut_tomato", "Slice tomato", Recipe.StationType.CUTTING, [&"tomato_washed"], [&"tomato_slice"], &"knife", 2)
@@ -112,7 +124,7 @@ func _make_ingredient(id: StringName, display_name: String, obj_name: String, we
 
 
 func _make_recipe(id: StringName, display_name: String, type: Recipe.StationType,
-		inputs: Array, outputs: Array, tool_id: StringName, work_amount: float) -> void:
+		inputs: Array, outputs: Array, tool_id: StringName, work_amount: float, min_heat: float = 0.0) -> void:
 	var recipe := Recipe.new()
 	recipe.id = id
 	recipe.display_name = display_name
@@ -123,5 +135,6 @@ func _make_recipe(id: StringName, display_name: String, type: Recipe.StationType
 		recipe.outputs.append(_data[output_id])
 	recipe.required_tool = tool_id
 	recipe.work_amount = work_amount
+	recipe.min_heat = min_heat
 	var error := ResourceSaver.save(recipe, "%s/%s.tres" % [RECIPE_DIR, id])
 	assert(error == OK, "Could not save recipe " + str(id))

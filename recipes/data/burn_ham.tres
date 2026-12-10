@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://data/ingredient_data.gd" id="1_c5uf3"]
+[ext_resource type="Resource" path="res://ingredient/data/ham_cooked.tres" id="2_oumy6"]
+[ext_resource type="Resource" path="res://ingredient/data/ham_burnt.tres" id="3_st0yk"]
+[ext_resource type="Script" path="res://data/recipe.gd" id="4_k66ab"]
+
+[resource]
+script = ExtResource("4_k66ab")
+id = &"burn_ham"
+display_name = "Burn ham"
+station_type = 2
+inputs = Array[ExtResource("1_c5uf3")]([ExtResource("2_oumy6")])
+outputs = Array[ExtResource("1_c5uf3")]([ExtResource("3_st0yk")])
+work_amount = 6.0
+min_heat = 0.5

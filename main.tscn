@@ -13,6 +13,9 @@
 [ext_resource type="Script" uid="uid://c88uf425lio5m" path="res://demo/demo_spawner.gd" id="10_demo"]
 [ext_resource type="PackedScene" uid="uid://citwl0syywu1e" path="res://stations/WashingSink/washing_sink.tscn" id="10_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://c1refkuka0byc" path="res://stages/enviroment/enviroment.tscn" id="12_dg77c"]
+[ext_resource type="PackedScene" uid="uid://dapwrh2by82gn" path="res://stations/Stove/stove.tscn" id="13_stove"]
+[ext_resource type="PackedScene" path="res://player/hand_heat_sensor.tscn" id="14_sensor"]
+[ext_resource type="PackedScene" path="res://player/burn_feedback.tscn" id="15_burn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kek77"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -62,6 +65,8 @@ metadata/_custom_type_script = "uid://b18kkstg643yw"
 max_speed = 2.0
 strafe = true
 
+[node name="HeatSensor" parent="XROrigin3D/Left_hand" unique_id=1407557352 instance=ExtResource("14_sensor")]
+
 [node name="LeftHand" parent="XROrigin3D/Left_hand" unique_id=1119412703 instance=ExtResource("4_4c57u")]
 
 [node name="Right_hand" type="XRController3D" parent="XROrigin3D" unique_id=1147789389]
@@ -76,14 +81,16 @@ transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70
 script = ExtResource("2_7mycd")
 metadata/_custom_type_script = "uid://b18kkstg643yw"
 
+[node name="HeatSensor" parent="XROrigin3D/Right_hand" unique_id=1055674712 instance=ExtResource("14_sensor")]
+
 [node name="RightHand" parent="XROrigin3D/Right_hand" unique_id=1040296044 instance=ExtResource("6_dg77c")]
 
 [node name="Knife" parent="." unique_id=1542828154 instance=ExtResource("4_272bh")]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.5884411, 1.4867206, -3.9816697)
+transform = Transform3D(0.9815155, -0.07523279, -0.17597574, 0.1788609, 0.033453897, 0.98330545, -0.06808972, -0.9966047, 0.04629174, -1.479921, 1.5665469, -3.9422095)
 picked_up_layer = 65536
 
 [node name="CuttingBoard" parent="." unique_id=1791498959 instance=ExtResource("9_board")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0343838, 1.25, -4.0109687)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -2, 1.25, -3.85)
 
 [node name="WashingSink" parent="." unique_id=521035793 instance=ExtResource("10_ycdy4")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.08, 0.6, 0)
@@ -95,29 +102,43 @@ reset_controller = NodePath("../XROrigin3D/Right_hand")
 knife = NodePath("../Knife")
 
 [node name="tomato" type="Marker3D" parent="PantrySpawner" unique_id=1279256341]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.35, -1)
-
-[node name="carrot" type="Marker3D" parent="PantrySpawner" unique_id=1811429747]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.1, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 1.35, -1)
 
 [node name="lettuce" type="Marker3D" parent="PantrySpawner" unique_id=1953218514]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.35, 0)
-
-[node name="onion" type="Marker3D" parent="PantrySpawner" unique_id=377866696]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 1.35, 0)
 
 [node name="cheese" type="Marker3D" parent="PantrySpawner" unique_id=649771980]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.35, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 1.35, 1)
+
+[node name="carrot" type="Marker3D" parent="PantrySpawner" unique_id=472410267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3495922, 0.1, -1)
+
+[node name="onion" type="Marker3D" parent="PantrySpawner" unique_id=44699682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3495922, 0.1, 1)
 
 [node name="bun_bottom" type="Marker3D" parent="PantrySpawner" unique_id=1339421976]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.9, -11.4)
-
-[node name="burger_patty" type="Marker3D" parent="PantrySpawner" unique_id=1814234100]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.64, 0.9, -11.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.951674, 0.9, -11.2)
 
 [node name="bun_top" type="Marker3D" parent="PantrySpawner" unique_id=929120608]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 0.9, -11.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6016746, 0.9, -11.2)
 
 [node name="Enviroment" parent="." unique_id=1154179231 instance=ExtResource("12_dg77c")]
 
 [node name="Kitchen" parent="." unique_id=77068877 instance=ExtResource("1_ig7tw")]
+
+[node name="Stove" parent="." unique_id=1059408479 instance=ExtResource("13_stove")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.25, -4.8)
+
+[node name="StoveSpawner" type="Node3D" parent="." unique_id=584725653 node_paths=PackedStringArray("reset_controller", "knife")]
+transform = Transform3D(2.4, 0, 0, 0, 1.1, 0, 0, 0, 2.4, -0.79, 0.25, -4.2)
+script = ExtResource("10_demo")
+reset_controller = NodePath("../XROrigin3D/Right_hand")
+knife = NodePath("../Stove/Pan")
+
+[node name="burger_patty_raw" type="Marker3D" parent="StoveSpawner" unique_id=660860753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.3)
+
+[node name="ham" type="Marker3D" parent="StoveSpawner" unique_id=1640202861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.08)
+
+[node name="BurnFeedback" parent="." unique_id=655259856 instance=ExtResource("15_burn")]

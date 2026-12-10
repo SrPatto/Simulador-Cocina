@@ -191,8 +191,9 @@ func _run() -> void:
 	_release(lettuce)
 	await _wait(30)
 	_check(_board._items.size() == 2, "lettuce joined the stack (%d items)" % _board._items.size())
-	_check(absf(lettuce.global_position.y - (_slot().y + 0.05)) < 0.01,
-			"lettuce stacked above the slice (y=%.3f, expected %.3f)" % [lettuce.global_position.y, _slot().y + 0.05])
+	var slice_height := _find(&"tomato_slice").data.layer_height
+	_check(absf(lettuce.global_position.y - (_slot().y + slice_height)) < 0.01,
+			"lettuce stacked above the slice (y=%.3f, expected %.3f)" % [lettuce.global_position.y, _slot().y + slice_height])
 	await _stroke(lettuce, FAST_STEP)
 	await _stroke(lettuce, FAST_STEP)
 	await _wait(10)
