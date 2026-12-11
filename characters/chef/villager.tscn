@@ -1,0 +1,276 @@
+[gd_scene format=3 uid="uid://bdhgfyolf4k3s"]
+
+[ext_resource type="Script" uid="uid://clnxeaoocsv8k" path="res://addons/npc_talkkit/runtime/npc_talkkit.gd" id="1_o2htp"]
+[ext_resource type="Script" uid="uid://stucgvlrcx7a" path="res://addons/npc_talkkit/resources/talk_conversation.gd" id="2_fm08v"]
+[ext_resource type="Resource" uid="uid://bbpk7oj3ktnhv" path="res://addons/npc_talkkit/templates/speech_bubble.tres" id="3_atmgf"]
+[ext_resource type="Script" uid="uid://cslmw4lk2va4s" path="res://addons/npc_talkkit/anchoring/talk_anchor.gd" id="4_krh32"]
+[ext_resource type="Script" uid="uid://dfa1h6cowoj6v" path="res://addons/npc_talkkit/resources/talk_line.gd" id="5_o7jxo"]
+[ext_resource type="Script" uid="uid://biwexklawo8f0" path="res://addons/npc_talkkit/resources/talk_speaker.gd" id="6_dqno3"]
+[ext_resource type="Script" uid="uid://cecw6e0acjipw" path="res://addons/npc_talkkit/resources/talk_dialogue_visual.gd" id="7_sqx5b"]
+[ext_resource type="Script" uid="uid://duu820hkx8bgm" path="res://addons/npc_talkkit/box/talk_box_template.gd" id="8_e4lai"]
+[ext_resource type="Script" uid="uid://b7r74wic2kmnq" path="res://addons/npc_talkkit/runtime/talk_interaction_area_3d.gd" id="9_ng58m"]
+[ext_resource type="Script" uid="uid://8a76nqoietpc" path="res://scrips/chef_menu_controller_godot46_fixed.gd" id="10_r0csp"]
+[ext_resource type="PackedScene" uid="uid://cupq4etcqyoi3" path="res://demo/characters/chef/low-poly-chef.glb" id="11_ile33"]
+
+[sub_resource type="CapsuleMesh" id="BodyMesh"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="Resource" id="HeadAnchor"]
+script = ExtResource("4_krh32")
+mode = 1
+follow_offset = Vector2(0, -12)
+when_offscreen = 1
+follow_offset_3d = Vector3(0, 1.25, 0)
+max_distance = 30.0
+scale_with_distance = true
+reference_distance = 11.5
+min_scale = 0.65
+max_scale = 1.25
+
+[sub_resource type="Resource" id="Line_a1"]
+script = ExtResource("5_o7jxo")
+text = "¡Bienvenido a nuestra cocina! Soy tu chef instructor."
+event_payload = null
+
+[sub_resource type="Resource" id="Line_a2"]
+script = ExtResource("5_o7jxo")
+text = "Estoy aquí para enseñarte sobre alimentos, utensilios, técnicas culinarias y seguridad alimentaria. ¿Qué te gustaría aprender hoy?"
+event_id = &"open_chef_menu"
+event_payload = null
+
+[sub_resource type="Resource" id="Conv_a"]
+script = ExtResource("2_fm08v")
+conversation_id = &"Bienvenida"
+default_dialogue_box = ExtResource("3_atmgf")
+default_placement = SubResource("HeadAnchor")
+lines = Array[ExtResource("5_o7jxo")]([SubResource("Line_a1"), SubResource("Line_a2")])
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_cwk4h"]
+script = ExtResource("5_o7jxo")
+text = "Los alimentos son la base de toda preparación culinaria. Cada ingrediente aporta diferentes sabores, texturas y nutrientes."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_0u6j3"]
+script = ExtResource("5_o7jxo")
+text = "Podemos clasificarlos en diferentes grupos: carnes, verduras, frutas, cereales, lácteos y legumbres."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_rp2p3"]
+script = ExtResource("5_o7jxo")
+text = "Las carnes aportan proteínas; las verduras y frutas contienen vitaminas, minerales y fibra; los cereales son una fuente importante de energía."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_4648j"]
+script = ExtResource("5_o7jxo")
+text = "Recuerda que cada alimento requiere cuidados específicos para conservar su calidad y evitar la contaminación."
+event_id = &"return_chef_menu"
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_iu6ny"]
+script = ExtResource("2_fm08v")
+conversation_id = &"Alimentos"
+default_dialogue_box = ExtResource("3_atmgf")
+lines = Array[ExtResource("5_o7jxo")]([SubResource("Resource_cwk4h"), SubResource("Resource_0u6j3"), SubResource("Resource_rp2p3"), SubResource("Resource_4648j")])
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_okigj"]
+script = ExtResource("5_o7jxo")
+text = "Los utensilios de cocina son herramientas que utilizamos para preparar, cortar, mezclar y cocinar los alimentos."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_lp7oj"]
+script = ExtResource("5_o7jxo")
+text = "El cuchillo sirve para cortar, picar y rebanar ingredientes. Existen diferentes tipos según su uso."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_6tgmb"]
+script = ExtResource("5_o7jxo")
+text = "La tabla de cortar proporciona una superficie segura para preparar ingredientes. Es importante limpiarla después de utilizarla."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_nr4im"]
+script = ExtResource("5_o7jxo")
+text = "Las ollas se utilizan principalmente para hervir, cocinar sopas, preparar caldos y cocer alimentos."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_jddfh"]
+script = ExtResource("5_o7jxo")
+text = "Las sartenes permiten freír, saltear y dorar ingredientes utilizando una pequeña cantidad de aceite o grasa."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_eq34h"]
+script = ExtResource("5_o7jxo")
+text = "Otros utensilios importantes son las espátulas, los cucharones, los batidores y las pinzas. Cada uno tiene una función específica."
+event_id = &"return_chef_menu"
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_l0i70"]
+script = ExtResource("2_fm08v")
+conversation_id = &"utensilios"
+default_dialogue_box = ExtResource("3_atmgf")
+lines = Array[ExtResource("5_o7jxo")]([SubResource("Resource_okigj"), SubResource("Resource_lp7oj"), SubResource("Resource_6tgmb"), SubResource("Resource_nr4im"), SubResource("Resource_jddfh"), SubResource("Resource_eq34h")])
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_ko18l"]
+script = ExtResource("5_o7jxo")
+text = "Las técnicas culinarias son los diferentes métodos que utilizamos para transformar los alimentos mediante calor y preparación."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_85hen"]
+script = ExtResource("5_o7jxo")
+text = "Hervir consiste en cocinar los alimentos dentro de agua u otro líquido a una temperatura cercana a su punto de ebullición. Se utiliza para pastas, verduras y caldos."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_048w5"]
+script = ExtResource("5_o7jxo")
+text = "Freír consiste en cocinar los alimentos utilizando aceite o grasa caliente. Permite conseguir superficies doradas y crujientes."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_2lrg4"]
+script = ExtResource("5_o7jxo")
+text = "Saltear consiste en cocinar rápidamente los ingredientes con poca grasa y calor relativamente alto, utilizando movimientos para distribuir la cocción."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_vr7pa"]
+script = ExtResource("5_o7jxo")
+text = "Hornear utiliza el calor del horno para cocinar los alimentos de manera uniforme. Es una técnica común para panes, pasteles y carnes."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_dhvnv"]
+script = ExtResource("5_o7jxo")
+text = "Cocinar al vapor utiliza el vapor de agua caliente para preparar los alimentos sin sumergirlos directamente en el líquido."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_5eylp"]
+script = ExtResource("5_o7jxo")
+text = "Asar consiste en cocinar los alimentos mediante calor directo o indirecto, permitiendo desarrollar sabores y obtener superficies doradas."
+event_id = &"return_chef_menu"
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_l3qcn"]
+script = ExtResource("2_fm08v")
+conversation_id = &"conversation"
+default_dialogue_box = ExtResource("3_atmgf")
+lines = Array[ExtResource("5_o7jxo")]([SubResource("Resource_ko18l"), SubResource("Resource_85hen"), SubResource("Resource_048w5"), SubResource("Resource_2lrg4"), SubResource("Resource_vr7pa"), SubResource("Resource_dhvnv"), SubResource("Resource_5eylp")])
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_p3koj"]
+script = ExtResource("5_o7jxo")
+text = "Los electrodomésticos son aparatos que facilitan la preparación, cocción y conservación de los alimentos. Cada uno cumple una función específica dentro de la cocina."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_6qy78"]
+script = ExtResource("5_o7jxo")
+text = "El horno utiliza calor para cocinar alimentos de manera uniforme. Es ideal para preparar pasteles, panes, carnes y verduras asadas."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_jkc20"]
+script = ExtResource("5_o7jxo")
+text = "El refrigerador conserva los alimentos a bajas temperaturas para ralentizar el crecimiento de microorganismos y mantenerlos frescos durante más tiempo."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_cvn0p"]
+script = ExtResource("5_o7jxo")
+text = "La licuadora sirve para triturar y mezclar ingredientes. Es muy utilizada para preparar salsas, jugos, cremas y batidos."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_rehj6"]
+script = ExtResource("5_o7jxo")
+text = "La batidora permite mezclar, batir y montar ingredientes. Se utiliza para preparar masas, mezclas para pasteles y cremas."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_2mxje"]
+script = ExtResource("5_o7jxo")
+text = "El microondas utiliza ondas electromagnéticas para calentar y cocinar alimentos. Es especialmente útil para recalentar preparaciones."
+event_id = &"return_chef_menu"
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_rj568"]
+script = ExtResource("2_fm08v")
+conversation_id = &"Electrodomesticos"
+default_dialogue_box = ExtResource("3_atmgf")
+lines = Array[ExtResource("5_o7jxo")]([SubResource("Resource_p3koj"), SubResource("Resource_6qy78"), SubResource("Resource_jkc20"), SubResource("Resource_cvn0p"), SubResource("Resource_rehj6"), SubResource("Resource_2mxje")])
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_vn7vf"]
+script = ExtResource("5_o7jxo")
+text = "La higiene y seguridad alimentaria son fundamentales en cualquier cocina. Su objetivo es evitar enfermedades y garantizar que los alimentos sean seguros para consumir."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_2nmqv"]
+script = ExtResource("5_o7jxo")
+text = "El lavado de manos es indispensable antes de preparar alimentos, después de manipular carnes crudas y después de ir al baño. Debemos utilizar agua y jabón."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_c1wb0"]
+script = ExtResource("5_o7jxo")
+text = "La contaminación cruzada ocurre cuando microorganismos pasan de un alimento, utensilio o superficie contaminada a otro alimento."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_yh0f6"]
+script = ExtResource("5_o7jxo")
+text = "Debemos utilizar tablas y utensilios separados para carnes crudas y alimentos listos para consumir. También es necesario limpiarlos y desinfectarlos correctamente."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_jmq6q"]
+script = ExtResource("5_o7jxo")
+text = "Los alimentos perecederos deben conservarse refrigerados. No debemos dejarlos durante periodos prolongados a temperatura ambiente."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_pnx1m"]
+script = ExtResource("5_o7jxo")
+text = "Es importante cocinar completamente carnes, aves y otros alimentos que requieran tratamiento térmico. Utiliza un termómetro para comprobar su temperatura interna."
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_ttvk7"]
+script = ExtResource("5_o7jxo")
+text = "Recuerda mantener limpia tu área de trabajo, revisar la frescura de los ingredientes y utilizar siempre prácticas seguras de manipulación de alimentos."
+event_id = &"return_chef_menu"
+event_payload = null
+
+[sub_resource type="Resource" id="Resource_bec7t"]
+script = ExtResource("2_fm08v")
+conversation_id = &"Higiene y seguridad"
+default_dialogue_box = ExtResource("3_atmgf")
+lines = Array[ExtResource("5_o7jxo")]([SubResource("Resource_vn7vf"), SubResource("Resource_2nmqv"), SubResource("Resource_c1wb0"), SubResource("Resource_yh0f6"), SubResource("Resource_jmq6q"), SubResource("Resource_pnx1m"), SubResource("Resource_ttvk7")])
+event_payload = null
+
+[sub_resource type="Resource" id="Villager"]
+script = ExtResource("6_dqno3")
+speaker_id = &"villager"
+display_name = "Chef Instructor"
+
+[sub_resource type="SphereShape3D" id="TalkRange"]
+radius = 2.6
+
+[node name="Villager" type="Node3D" unique_id=1941098584]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=545327100]
+visible = false
+mesh = SubResource("BodyMesh")
+
+[node name="TalkKit" type="Node" parent="." unique_id=594768384 node_paths=PackedStringArray("conversation_target")]
+unique_name_in_owner = true
+script = ExtResource("1_o2htp")
+conversations = Array[ExtResource("2_fm08v")]([SubResource("Conv_a"), SubResource("Resource_iu6ny"), SubResource("Resource_l0i70"), SubResource("Resource_l3qcn"), SubResource("Resource_rj568"), SubResource("Resource_bec7t")])
+speakers = Array[ExtResource("6_dqno3")]([SubResource("Villager")])
+dialogue_boxes = Array[ExtResource("8_e4lai")]([ExtResource("3_atmgf")])
+default_params = {
+"player_name": "traveller"
+}
+conversation_target = NodePath("..")
+
+[node name="TalkArea" type="Area3D" parent="." unique_id=1465948055 node_paths=PackedStringArray("talkkit_component")]
+script = ExtResource("9_ng58m")
+talkkit_component = NodePath("../TalkKit")
+conversation_id = &"Bienvenida"
+
+[node name="TalkRange" type="CollisionShape3D" parent="TalkArea" unique_id=559903311]
+shape = SubResource("TalkRange")
+
+[node name="ChefMenuController" type="Node" parent="." unique_id=1351192495]
+script = ExtResource("10_r0csp")
+
+[node name="low-poly-chef" parent="." unique_id=1592967636 instance=ExtResource("11_ile33")]

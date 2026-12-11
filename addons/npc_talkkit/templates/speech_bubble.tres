@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="TalkBoxTemplate" format=3 uid="uid://bbpk7oj3ktnhv"]
+
+[ext_resource type="Script" uid="uid://duu820hkx8bgm" path="res://addons/npc_talkkit/box/talk_box_template.gd" id="1"]
+[ext_resource type="Script" uid="uid://orv2r1q31p4s" path="res://addons/npc_talkkit/box/talk_box_layer.gd" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="BaseStyle"]
+bg_color = Color(0.98, 0.97, 0.92, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12, 0.12, 0.16, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="Resource" id="Base"]
+script = ExtResource("2")
+name = "Base Appearance"
+visual_source = 0
+style = SubResource("BaseStyle")
+padding = Vector4(18, 12, 18, 14)
+
+[resource]
+script = ExtResource("1")
+base = SubResource("Base")
+text_size = 18
+text_color = Color(0.08, 0.08, 0.1, 1)
+text_min_size = Vector2(420, 48)
+name_size = 17
+name_color = Color(0.52, 0.25, 0.08, 1)
+visual_shown = false
+tail_shown = true
+continue_shown = false
+open_transition = "scale_pop"
+transition_duration = 0.16
