@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://dapwrh2by82gn" path="res://stations/Stove/stove.tscn" id="13_stove"]
 [ext_resource type="PackedScene" path="res://player/hand_heat_sensor.tscn" id="14_sensor"]
 [ext_resource type="PackedScene" path="res://player/burn_feedback.tscn" id="15_burn"]
-[ext_resource type="Script" uid="uid://que3gbnmwbvd" path="res://scrips/chef_menu_world_vr_godot46_fixed_final (5).gd" id="17_074og"]
+[ext_resource type="Script" uid="uid://bw03pwstj2tqt" path="res://scrips/chef_menu_world_vr_godot46_nonblocking_event_quest3s.gd" id="17_074og"]
 [ext_resource type="PackedScene" uid="uid://bdhgfyolf4k3s" path="res://characters/chef/villager.tscn" id="19_getpj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kek77"]

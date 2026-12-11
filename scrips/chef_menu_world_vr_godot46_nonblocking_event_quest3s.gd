@@ -1,8 +1,9 @@
 extends Node
 
 ## Godot 4.6 + NPC TalkKit 2.2
-## World-space VR menu. Uses TalkKit.event_blocked for blocking line events
-## and forwards XR controller trigger input to a SubViewport UI.
+## World-space VR menu for Godot 4.6 / NPC TalkKit 2.2 / Meta Quest 3S.
+## Uses a NON-BLOCKING TalkKit line event (Event ID only; Blocking unchecked).
+## Stops the welcome line after its event, then shows the world-space menu.
 
 const MENU_EVENT: StringName = &"open_chef_menu"
 const MENU_COLLISION_LAYER: int = 1 << 19
@@ -13,7 +14,7 @@ const PANEL_SIZE_METERS := Vector2(1.12, 0.84)
 @export var xr_camera_path: NodePath
 @export var right_controller_path: NodePath
 @export var talk_area_path: NodePath = ^"../TalkArea"
-@export var xr_button_action: StringName = &"trigger_click"
+@export var xr_button_action: StringName = &"ax_button"
 @export var xr_trigger_float_action: StringName = &"trigger"
 @export_range(0.1, 1.0, 0.05) var xr_trigger_threshold: float = 0.70
 @export var debug_menu_key: Key = KEY_F9
@@ -68,10 +69,10 @@ func _ready() -> void:
         push_error("[ChefMenuVR] No se encontró TalkKit en: %s" % talk_node_path)
         return
 
-    # Blocking lines emit event_blocked; non-blocking lines emit event_triggered.
-    # The chef menu event has Blocking enabled in the TalkKit editor.
-    if not talk.event_blocked.is_connected(_on_event_blocked):
-        talk.event_blocked.connect(_on_event_blocked)
+    # Non-blocking TalkKit line events emit event_triggered.
+    # The Event ID remains set; leave the line's Blocking checkbox unchecked.
+    if not talk.event_triggered.is_connected(_on_event_triggered):
+        talk.event_triggered.connect(_on_event_triggered)
     if not talk.conversation_finished.is_connected(_on_conversation_finished):
         talk.conversation_finished.connect(_on_conversation_finished)
 
@@ -98,7 +99,7 @@ func _ready() -> void:
     # completed _ready(). This avoids Godot's "parent is busy setting up
     # children" error when the controller is instanced as part of villager.tscn.
     print("[ChefMenuVR] TalkKit encontrado en: ", talk.get_path())
-    print("[ChefMenuVR] Escuchando event_blocked para 'open_chef_menu'.")
+    print("[ChefMenuVR] Escuchando TalkKit.event_triggered para 'open_chef_menu' (evento NO bloqueante).")
     call_deferred("_initialize_menu_runtime")
 
 
@@ -465,7 +466,7 @@ func _update_talk_area_gate() -> void:
     # Turning Area3D.monitoring off alone does NOT stop its input callback, so
     # it could call play() again when the player presses the trigger to advance
     # a line or select a menu item. Gate input as well as physics monitoring.
-    var should_disable := _menu_open or (talk != null and (talk.is_running() or talk.is_blocked()))
+    var should_disable := _menu_open or (talk != null and talk.is_running())
     var wanted_monitoring := _talk_area_initial_monitoring and not should_disable
     if talk_area.monitoring != wanted_monitoring:
         talk_area.set_deferred("monitoring", wanted_monitoring)
@@ -598,8 +599,6 @@ func _on_xr_button_pressed(action_name: String) -> void:
 
 func _on_xr_float_changed(action_name: String, value: float) -> void:
     var action := String(action_name).to_lower()
-    if action.contains("trigger"):
-        print("[ChefMenuVR] XR trigger float '", action_name, "' = ", snappedf(value, 0.01))
     if not _menu_open:
         _xr_trigger_was_down = value >= xr_trigger_threshold
         return
@@ -692,10 +691,30 @@ func _is_valid_pixel(pixel: Vector2) -> bool:
     return pixel.x >= 0.0 and pixel.y >= 0.0 and pixel.x <= float(VIEWPORT_SIZE.x) and pixel.y <= float(VIEWPORT_SIZE.y)
 
 
-func _on_event_blocked(event_id: StringName, _payload: Variant) -> void:
-    print("[ChefMenuVR] TalkKit event_blocked: '", event_id, "'.")
-    if event_id == MENU_EVENT:
-        _show_menu()
+func _on_event_triggered(event_id: StringName, _payload: Variant) -> void:
+    print("[ChefMenuVR] TalkKit.event_triggered recibido: '", event_id, "'.")
+    if event_id != MENU_EVENT:
+        print("[ChefMenuVR] Evento ignorado; esperaba '", MENU_EVENT, "'.")
+        return
+
+    if _menu_open:
+        return
+
+    print("[ChefMenuVR] Evento correcto. Cerrando bienvenida y abriendo menú.")
+    # With Blocking unchecked, TalkKit continues the current line after emitting
+    # the event. Defer the stop until the signal callback has returned, then
+    # transfer control to the category menu. This lets the user keep Event ID
+    # without needing the Blocking checkbox at all.
+    call_deferred("_stop_welcome_and_show_menu")
+
+
+func _stop_welcome_and_show_menu() -> void:
+    if not is_inside_tree():
+        return
+    if talk != null and is_instance_valid(talk) and talk.is_running():
+        print("[ChefMenuVR] Deteniendo la bienvenida no bloqueante para abrir el menú.")
+        talk.stop()
+    _show_menu()
 
 
 func _on_category_selected(conversation_id: StringName) -> void:
@@ -724,7 +743,7 @@ func _on_conversation_finished(conversation_id: StringName) -> void:
 
 func _on_close_pressed() -> void:
     _set_menu_visible(false)
-    if talk != null and (talk.is_running() or talk.is_blocked()):
+    if talk != null and talk.is_running():
         talk.stop()
     _update_talk_area_gate()
 
