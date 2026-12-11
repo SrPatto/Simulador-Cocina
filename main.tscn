@@ -16,8 +16,6 @@
 [ext_resource type="PackedScene" uid="uid://dapwrh2by82gn" path="res://stations/Stove/stove.tscn" id="13_stove"]
 [ext_resource type="PackedScene" path="res://player/hand_heat_sensor.tscn" id="14_sensor"]
 [ext_resource type="PackedScene" path="res://player/burn_feedback.tscn" id="15_burn"]
-[ext_resource type="PackedScene" uid="uid://dbxobhap258im" path="res://characters/chef/low-poly-chef.glb" id="17_cegan"]
-[ext_resource type="Script" uid="uid://dn0cccqqrb840" path="res://scrips/chef_menu_controller_godot46_fixed.gd" id="18_82xsv"]
 [ext_resource type="PackedScene" uid="uid://bdhgfyolf4k3s" path="res://characters/chef/villager.tscn" id="19_getpj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kek77"]
@@ -44,8 +42,12 @@ environment = SubResource("Environment_efxa6")
 transform = Transform3D(-0.70664537, 0.06757726, -0.7043333, -0.577532, 0.52001196, 0.6293203, 0.4087897, 0.85148126, -0.32843608, 0, 0, 0)
 shadow_enabled = true
 
-[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1012059864]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.3, 1.9)
+[node name="Enviroment" parent="." unique_id=1154179231 instance=ExtResource("12_dg77c")]
+
+[node name="Kitchen" parent="." unique_id=77068877 instance=ExtResource("1_ig7tw")]
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=1012059864 groups=["Player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.3, 4)
 
 [node name="XRToolsPlayerBody" type="CharacterBody3D" parent="XROrigin3D" unique_id=1466172364]
 script = ExtResource("2_kek77")
@@ -98,6 +100,9 @@ transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -2, 1.25, -3.85)
 [node name="WashingSink" parent="." unique_id=521035793 instance=ExtResource("10_ycdy4")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.08, 0.6, 0)
 
+[node name="Stove" parent="." unique_id=1059408479 instance=ExtResource("13_stove")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.25, -4.8)
+
 [node name="PantrySpawner" type="Node3D" parent="." unique_id=1771000001 node_paths=PackedStringArray("reset_controller", "knife")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.266, 0.5, 7.5)
 script = ExtResource("10_demo")
@@ -125,14 +130,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.951674, 0.9, -11.2)
 [node name="bun_top" type="Marker3D" parent="PantrySpawner" unique_id=929120608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6016746, 0.9, -11.2)
 
-[node name="Enviroment" parent="." unique_id=1154179231 instance=ExtResource("12_dg77c")]
-
-[node name="Kitchen" parent="." unique_id=77068877 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7052807, 0)
-
-[node name="Stove" parent="." unique_id=1059408479 instance=ExtResource("13_stove")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.25, -4.8)
-
 [node name="StoveSpawner" type="Node3D" parent="." unique_id=584725653 node_paths=PackedStringArray("reset_controller", "knife")]
 transform = Transform3D(2.4, 0, 0, 0, 1.1, 0, 0, 0, 2.4, -0.79, 0.25, -4.2)
 script = ExtResource("10_demo")
@@ -145,10 +142,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.3)
 [node name="ham" type="Marker3D" parent="StoveSpawner" unique_id=1640202861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.08)
 
+[node name="Villager" parent="." unique_id=1941098584 instance=ExtResource("19_getpj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.25, 1.2)
+
+[node name="TalkArea" parent="Villager" index="2" unique_id=1465948055 node_paths=PackedStringArray("controller")]
+controller = NodePath("../../XROrigin3D/Right_hand")
+
+[node name="ChefMenuController" parent="Villager" index="3" unique_id=1351192495]
+xr_camera_path = NodePath("../../XROrigin3D/XRCamera3D")
+right_controller_path = NodePath("../../XROrigin3D/Right_hand")
+enable_desktop_mouse_fallback = false
+
 [node name="BurnFeedback" parent="." unique_id=655259856 instance=ExtResource("15_burn")]
 
-[node name="low-poly-chef" parent="." unique_id=633969660 instance=ExtResource("17_cegan")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.948166, 1.5147722)
-script = ExtResource("18_82xsv")
-
-[node name="Villager" parent="." unique_id=1941098584 instance=ExtResource("19_getpj")]
+[editable path="Villager"]

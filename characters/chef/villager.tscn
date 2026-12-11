@@ -9,8 +9,8 @@
 [ext_resource type="Script" uid="uid://cecw6e0acjipw" path="res://addons/npc_talkkit/resources/talk_dialogue_visual.gd" id="7_sqx5b"]
 [ext_resource type="Script" uid="uid://duu820hkx8bgm" path="res://addons/npc_talkkit/box/talk_box_template.gd" id="8_e4lai"]
 [ext_resource type="Script" uid="uid://b7r74wic2kmnq" path="res://addons/npc_talkkit/runtime/talk_interaction_area_3d.gd" id="9_ng58m"]
-[ext_resource type="Script" uid="uid://8a76nqoietpc" path="res://scrips/chef_menu_controller_godot46_fixed.gd" id="10_r0csp"]
-[ext_resource type="PackedScene" uid="uid://cupq4etcqyoi3" path="res://demo/characters/chef/low-poly-chef.glb" id="11_ile33"]
+[ext_resource type="Script" uid="uid://dn0cccqqrb840" path="res://scrips/chef_menu_controller_godot46_fixed.gd" id="10_r0csp"]
+[ext_resource type="PackedScene" uid="uid://dbxobhap258im" path="res://characters/chef/low-poly-chef.glb" id="11_ile33"]
 
 [sub_resource type="CapsuleMesh" id="BodyMesh"]
 radius = 0.4
