@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://dapwrh2by82gn" path="res://stations/Stove/stove.tscn" id="13_stove"]
 [ext_resource type="PackedScene" path="res://player/hand_heat_sensor.tscn" id="14_sensor"]
 [ext_resource type="PackedScene" path="res://player/burn_feedback.tscn" id="15_burn"]
+[ext_resource type="Script" uid="uid://que3gbnmwbvd" path="res://scrips/chef_menu_world_vr_godot46_fixed_final (5).gd" id="17_074og"]
 [ext_resource type="PackedScene" uid="uid://bdhgfyolf4k3s" path="res://characters/chef/villager.tscn" id="19_getpj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kek77"]
@@ -149,8 +150,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.25, 1.2)
 controller = NodePath("../../XROrigin3D/Right_hand")
 
 [node name="ChefMenuController" parent="Villager" index="3" unique_id=1351192495]
+script = ExtResource("17_074og")
 xr_camera_path = NodePath("../../XROrigin3D/XRCamera3D")
 right_controller_path = NodePath("../../XROrigin3D/Right_hand")
+xr_trigger_float_action = &"trigger"
+xr_trigger_threshold = 0.7
+debug_menu_key = 4194340
 enable_desktop_mouse_fallback = false
 
 [node name="BurnFeedback" parent="." unique_id=655259856 instance=ExtResource("15_burn")]
