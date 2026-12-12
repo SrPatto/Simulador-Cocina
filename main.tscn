@@ -161,7 +161,6 @@ right_controller_path = NodePath("../../XROrigin3D/RightHandAim")
 xr_trigger_float_action = &"trigger"
 xr_trigger_threshold = 0.7
 debug_menu_key = 4194340
-enable_desktop_mouse_fallback = false
 controller_ray_local_direction = Vector3(0, 0, -1)
 controller_ray_length = 8.0
 
