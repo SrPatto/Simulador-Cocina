@@ -1,12 +1,12 @@
 extends Node
 
-## Godot 4.6 + NPC TalkKit 2.2
-## World-space VR menu for Godot 4.6 / NPC TalkKit 2.2 / Meta Quest 3S.
+## Godot 4.7 + NPC TalkKit 2.2
+## World-space VR menu for Godot 4.7 / NPC TalkKit 2.2 / Meta Quest 3S.
 ## Uses a NON-BLOCKING TalkKit line event (Event ID only; Blocking unchecked).
+## Controller pointing uses direct ray/plane math, not physics collision layers.
 ## Stops the welcome line after its event, then shows the world-space menu.
 
 const MENU_EVENT: StringName = &"open_chef_menu"
-const MENU_COLLISION_LAYER: int = 1 << 19
 const VIEWPORT_SIZE := Vector2i(1200, 900)
 const PANEL_SIZE_METERS := Vector2(1.12, 0.84)
 
@@ -21,6 +21,8 @@ const PANEL_SIZE_METERS := Vector2(1.12, 0.84)
 @export var menu_height: float = 1.55
 @export var menu_distance_from_chef: float = 0.70
 @export var enable_desktop_mouse_fallback: bool = true
+@export var controller_ray_local_direction: Vector3 = Vector3(0.0, 0.0, -1.0)
+@export_range(1.0, 20.0, 0.5) var controller_ray_length: float = 8.0
 
 var talk: NPCTalkKit
 var xr_camera: Camera3D
@@ -37,7 +39,6 @@ var status_label: Label
 
 var menu_anchor: Node3D
 var menu_surface: MeshInstance3D
-var menu_hit_area: Area3D
 var controller_ray: RayCast3D
 var laser_instance: MeshInstance3D
 var laser_mesh: ImmediateMesh
@@ -330,20 +331,6 @@ func _build_world_menu() -> void:
     menu_surface.material_override = material
     menu_anchor.add_child(menu_surface)
 
-    # Dedicated Area3D layer, so the controller ray doesn't hit kitchen objects.
-    menu_hit_area = Area3D.new()
-    menu_hit_area.name = "MenuHitArea"
-    menu_hit_area.collision_layer = MENU_COLLISION_LAYER
-    menu_hit_area.collision_mask = 0
-    menu_hit_area.monitoring = true
-    menu_hit_area.monitorable = true
-    menu_anchor.add_child(menu_hit_area)
-
-    var hit_shape := CollisionShape3D.new()
-    var box := BoxShape3D.new()
-    box.size = Vector3(PANEL_SIZE_METERS.x, PANEL_SIZE_METERS.y, 0.10)
-    hit_shape.shape = box
-    menu_hit_area.add_child(hit_shape)
 
 
 func _read_conversation_ids() -> void:
@@ -494,11 +481,10 @@ func _setup_controller_pointer() -> void:
 
     controller_ray = RayCast3D.new()
     controller_ray.name = "ChefMenuRay"
-    controller_ray.target_position = Vector3(0.0, 0.0, -8.0)
-    controller_ray.collision_mask = MENU_COLLISION_LAYER
-    controller_ray.collide_with_areas = true
-    controller_ray.collide_with_bodies = false
-    controller_ray.enabled = true
+    controller_ray.target_position = controller_ray_local_direction.normalized() * controller_ray_length
+    # Used as a tracked pointer transform only. We calculate the panel hit
+    # mathematically (ray vs QuadMesh plane), not through physics collision.
+    controller_ray.enabled = false
     right_controller.call_deferred("add_child", controller_ray)
 
     laser_mesh = ImmediateMesh.new()
@@ -549,40 +535,60 @@ func _place_menu_in_front_of_player() -> void:
 
 
 func _update_controller_pointer() -> void:
-    if controller_ray == null or laser_instance == null or right_controller == null:
+    if controller_ray == null or laser_instance == null or right_controller == null or menu_surface == null:
         return
 
-    controller_ray.force_raycast_update()
-    var collider: Object = controller_ray.get_collider() if controller_ray.is_colliding() else null
-    _pointer_over_menu = collider == menu_hit_area
+    # Use an analytic ray/plane intersection instead of physics collision layers.
+    # This is more reliable for a SubViewport panel rendered on a QuadMesh in XR.
+    var ray_origin: Vector3 = controller_ray.global_position
+    var local_dir := controller_ray_local_direction.normalized()
+    var ray_direction: Vector3 = (controller_ray.global_transform.basis * local_dir).normalized()
+    var panel_normal: Vector3 = menu_surface.global_transform.basis.z.normalized()
+    var denominator := panel_normal.dot(ray_direction)
 
-    var laser_end := controller_ray.target_position
-    if controller_ray.is_colliding():
-        laser_end = right_controller.to_local(controller_ray.get_collision_point())
+    var has_plane_hit := false
+    var hit_inside_panel := false
+    var hit_point := ray_origin + ray_direction * controller_ray_length
 
+    if absf(denominator) > 0.0001:
+        var distance := panel_normal.dot(menu_surface.global_position - ray_origin) / denominator
+        if distance > 0.02 and distance <= controller_ray_length:
+            has_plane_hit = true
+            hit_point = ray_origin + ray_direction * distance
+            var local_hit := menu_surface.to_local(hit_point)
+            hit_inside_panel = (
+                absf(local_hit.x) <= PANEL_SIZE_METERS.x * 0.5
+                and absf(local_hit.y) <= PANEL_SIZE_METERS.y * 0.5
+            )
+
+    _pointer_over_menu = hit_inside_panel
+
+    # Draw the laser to the panel when intersecting it; otherwise draw its full range.
+    var laser_end_local := laser_instance.to_local(hit_point)
     laser_mesh.clear_surfaces()
     laser_mesh.surface_begin(Mesh.PRIMITIVE_LINES, laser_material)
     laser_mesh.surface_add_vertex(Vector3.ZERO)
-    laser_mesh.surface_add_vertex(laser_end)
+    laser_mesh.surface_add_vertex(laser_end_local)
     laser_mesh.surface_end()
     laser_instance.visible = _menu_open
 
     if _pointer_over_menu:
-        var pixel := _world_to_viewport(controller_ray.get_collision_point())
+        var pixel := _world_to_viewport(hit_point)
         if _is_valid_pixel(pixel):
             _pointer_position = pixel
             _send_mouse_motion(pixel)
 
-    # Throttled diagnostics: tells us whether the controller ray reaches the panel.
+    # Throttled diagnostics report whether the controller ray intersects the menu plane.
     var now := Time.get_ticks_msec()
     if _menu_open and now - _last_pointer_log_msec >= 1500:
         _last_pointer_log_msec = now
         if _pointer_over_menu:
-            print("[ChefMenuVR] Láser sobre el menú. Pixel: ", _pointer_position)
-        elif collider != null:
-            print("[ChefMenuVR] El láser toca otro objeto: ", collider)
+            print("[ChefMenuVR] Láser sobre el panel 3D. Pixel: ", _pointer_position)
+        elif has_plane_hit:
+            var outside_local := menu_surface.to_local(hit_point)
+            print("[ChefMenuVR] El rayo cruza el plano, pero fuera del panel. Coordenada local: ", outside_local)
         else:
-            print("[ChefMenuVR] El láser no está tocando el panel. Revisa orientación/ray/collision layer.")
+            print("[ChefMenuVR] El rayo no cruza el plano del panel. Origen: ", ray_origin, " Dirección: ", ray_direction, " Normal panel: ", panel_normal)
 
 
 func _on_xr_button_pressed(action_name: String) -> void:
