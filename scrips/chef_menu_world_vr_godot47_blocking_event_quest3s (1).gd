@@ -2,9 +2,9 @@ extends Node
 
 ## Godot 4.7 + NPC TalkKit 2.2
 ## World-space VR menu for Godot 4.7 / NPC TalkKit 2.2 / Meta Quest 3S.
-## Uses a NON-BLOCKING TalkKit line event (Event ID only; Blocking unchecked).
+## Uses a BLOCKING TalkKit line event (Event ID plus Blocking enabled).
 ## Controller pointing uses direct ray/plane math, not physics collision layers.
-## Stops the welcome line after its event, then shows the world-space menu.
+## TalkKit pauses on the event; selecting a category replaces the paused conversation.
 
 const MENU_EVENT: StringName = &"open_chef_menu"
 const VIEWPORT_SIZE := Vector2i(1200, 900)
@@ -70,10 +70,11 @@ func _ready() -> void:
         push_error("[ChefMenuVR] No se encontró TalkKit en: %s" % talk_node_path)
         return
 
-    # Non-blocking TalkKit line events emit event_triggered.
-    # The Event ID remains set; leave the line's Blocking checkbox unchecked.
-    if not talk.event_triggered.is_connected(_on_event_triggered):
-        talk.event_triggered.connect(_on_event_triggered)
+    # A blocking TalkKit event pauses the current conversation. In that state,
+    # TalkKit accepts play(category_id) as the response to the event.
+    # In Bienvenida line 2, keep Event ID=open_chef_menu and enable Blocking.
+    if not talk.event_blocked.is_connected(_on_event_blocked):
+        talk.event_blocked.connect(_on_event_blocked)
     if not talk.conversation_finished.is_connected(_on_conversation_finished):
         talk.conversation_finished.connect(_on_conversation_finished)
 
@@ -100,7 +101,7 @@ func _ready() -> void:
     # completed _ready(). This avoids Godot's "parent is busy setting up
     # children" error when the controller is instanced as part of villager.tscn.
     print("[ChefMenuVR] TalkKit encontrado en: ", talk.get_path())
-    print("[ChefMenuVR] Escuchando TalkKit.event_triggered para 'open_chef_menu' (evento NO bloqueante).")
+    print("[ChefMenuVR] Escuchando TalkKit.event_blocked para 'open_chef_menu' (Blocking activado).")
     call_deferred("_initialize_menu_runtime")
 
 
@@ -697,8 +698,8 @@ func _is_valid_pixel(pixel: Vector2) -> bool:
     return pixel.x >= 0.0 and pixel.y >= 0.0 and pixel.x <= float(VIEWPORT_SIZE.x) and pixel.y <= float(VIEWPORT_SIZE.y)
 
 
-func _on_event_triggered(event_id: StringName, _payload: Variant) -> void:
-    print("[ChefMenuVR] TalkKit.event_triggered recibido: '", event_id, "'.")
+func _on_event_blocked(event_id: StringName, _payload: Variant) -> void:
+    print("[ChefMenuVR] TalkKit.event_blocked recibido: '", event_id, "'.")
     if event_id != MENU_EVENT:
         print("[ChefMenuVR] Evento ignorado; esperaba '", MENU_EVENT, "'.")
         return
@@ -706,39 +707,43 @@ func _on_event_triggered(event_id: StringName, _payload: Variant) -> void:
     if _menu_open:
         return
 
-    print("[ChefMenuVR] Evento correcto. Cerrando bienvenida y abriendo menú.")
-    # With Blocking unchecked, TalkKit continues the current line after emitting
-    # the event. Defer the stop until the signal callback has returned, then
-    # transfer control to the category menu. This lets the user keep Event ID
-    # without needing the Blocking checkbox at all.
-    call_deferred("_stop_welcome_and_show_menu")
-
-
-func _stop_welcome_and_show_menu() -> void:
-    if not is_inside_tree():
-        return
-    if talk != null and is_instance_valid(talk) and talk.is_running():
-        print("[ChefMenuVR] Deteniendo la bienvenida no bloqueante para abrir el menú.")
-        talk.stop()
-    _show_menu()
+    print("[ChefMenuVR] Evento bloqueante correcto. TalkKit está pausado; abriendo menú.")
+    # Do not call talk.stop() here. TalkKit is intentionally paused on this
+    # blocking event, and play(category_id) must be called while it is blocked.
+    call_deferred("_show_menu")
 
 
 func _on_category_selected(conversation_id: StringName) -> void:
     print("[ChefMenuVR] Categoría seleccionada: '", conversation_id, "'.")
 
-    # TalkKit documents play() as valid while paused on a blocking event.
-    # Avoid extra state checks here: call play() and inspect its return value.
+    if talk == null or not is_instance_valid(talk):
+        push_error("[ChefMenuVR] No se puede iniciar la categoría: TalkKit no está disponible.")
+        return
+
+    # TalkKit refuses play() while another line is actively being read.
+    # It accepts play() when the conversation is paused on a Blocking event,
+    # which is exactly the state created by open_chef_menu.
+    if talk.is_running() and not talk.is_blocked():
+        if status_label != null:
+            status_label.text = "La bienvenida sigue reproduciéndose. Activa Blocking en open_chef_menu."
+            status_label.visible = true
+        push_warning("[ChefMenuVR] TalkKit sigue leyendo una línea y no está bloqueado. Comprueba Blocking en Bienvenida, línea 2.")
+        return
+
     var started: bool = talk.play(conversation_id)
-    print("[ChefMenuVR] talk.play('%s') -> %s" % [String(conversation_id), str(started)])
+    print("[ChefMenuVR] talk.play('%s') -> %s (running=%s, blocked=%s)" % [
+        String(conversation_id), str(started), str(talk.is_running()), str(talk.is_blocked())
+    ])
 
     if started:
         _set_menu_visible(false)
         if status_label != null:
             status_label.visible = false
     else:
-        status_label.text = "TalkKit no inició '%s'. Revisa Validate en esa conversación." % String(conversation_id)
-        status_label.visible = true
-        push_warning("[ChefMenuVR] TalkKit rechazó '%s'. IDs de categoría: %s" % [String(conversation_id), str(_category_ids)])
+        if status_label != null:
+            status_label.text = "TalkKit no inició '%s'. Revisa el ID y valida esa conversación." % String(conversation_id)
+            status_label.visible = true
+        push_warning("[ChefMenuVR] TalkKit rechazó '%s'. IDs disponibles: %s" % [String(conversation_id), str(_category_ids)])
 
 
 func _on_conversation_finished(conversation_id: StringName) -> void:
